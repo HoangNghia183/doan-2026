@@ -1,0 +1,29 @@
+// Group: knowledge (color #27AE60 on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: knowledge_bases, kb_documents
+
+Table knowledge_bases {
+  id uuid [pk]
+  organization_id uuid [not null]
+  name varchar(255) [not null]
+  type json [not null]
+  is_active boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table kb_documents {
+  id uuid [pk]
+  title varchar(500) [not null]
+  content text [not null]
+  source_url varchar(500)
+  file_path varchar(500)
+  embedding vector(768)
+  extra_data json
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  organization_id uuid [not null]
+  tags varchar[] [not null]
+  is_active boolean [not null]
+}

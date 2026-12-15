@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat API — manual & pytest runner</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --fail: #f87171;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.15rem; font-weight: 600; }
+    header p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #0c1222;
+      color: var(--text);
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    button.secondary { background: var(--border); color: var(--text); }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    section h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: var(--border);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    pre {
+      margin: 0;
+      padding: 0.75rem;
+      background: #0c1222;
+      border-radius: 6px;
+      overflow: auto;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .result { margin-top: 0.75rem; }
+    .pass { color: var(--ok); font-weight: 600; }
+    .fail { color: var(--fail); font-weight: 600; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    .pill { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.75rem; }
+    .pill.ok { background: rgba(74, 222, 128, 0.15); color: var(--ok); }
+    .pill.bad { background: rgba(248, 113, 113, 0.15); color: var(--fail); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chat API — kiểm thử thủ công & pytest</h1>
+    <p>Gọi trực tiếp <code>/api/v1/chat/*</code> (đầu vào / đầu ra / kỳ vọng). Mở từ backend: <code>/static/chat-api-test-ui.html</code> hoặc Vite: <code>/chat-api-test-ui.html</code>. Pytest trên UI chỉ hiện khi env <code>ENABLE_TEST_RUNNER_UI=true</code>.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Cấu hình <span class="badge">global</span></h2>
+      <div class="row">
+        <div style="flex: 2; min-width: 220px;">
+          <label for="baseUrl">Base URL API chat (không có slash cuối)</label>
+          <input type="url" id="baseUrl" value="http://127.0.0.1:8000/api/v1/chat" />
+        </div>
+        <div style="flex: 1; min-width: 140px;">
+          <label for="orgId">org_id (UUID hoặc slug, tùy chọn)</label>
+          <input type="text" id="orgId" placeholder="để trống = org mặc định" />
+        </div>
+        <button type="button" class="secondary" id="saveCfg">Lưu local</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Start chat <span class="badge">POST /start</span></h2>
+      <p class="hint">Tương tự TC_START: tạo hoặc resume hội thoại theo guest_id.</p>
+      <div class="grid2">
+        <div>
+          <label>guest_id</label>
+          <input type="text" id="startGuest" value="ui-test-guest-001" />
+        </div>
+        <div>
+          <label>channel</label>
+          <input type="text" id="startChannel" value="widget" />
+        </div>
+      </div>
+      <div>
+        <label>Đầu ra mong đợi (tùy chọn)</label>
+        <textarea id="startExpect" placeholder="Chuỗi con phải có trong body JSON, ví dụ: conversation_id">conversation_id</textarea>
+      </div>
+      <button type="button" id="btnStart">Chạy</button>
+      <div class="result hidden" id="outStart"></div>
+    </section>
+
+    <section>
+      <h2>2. Gửi tin (JSON) <span class="badge">POST /message</span></h2>
+      <p class="hint">Cần đã /start trước. Kiểm tra phản hồi AI hoặc staff.</p>
+      <div class="grid2">
+        <div>
+          <label>guest_id</label>
+          <input type="text" id="msgGuest" value="ui-test-guest-001" />
+        </div>
+        <div>
+          <label>nội dung</label>
+          <input type="text" id="msgContent" value="Xin chào, tôi tên Hoàng ở Hà Nội" />
+        </div>
+      </div>
+      <div>
+        <label>Đầu ra mong đợi (tùy chọn)</label>
+        <textarea id="msgExpect" placeholder="Ví dụ: message">message</textarea>
+      </div>
+      <button type="button" id="btnMessage">Chạy</button>
+      <div class="result hidden" id="outMessage"></div>
+    </section>
+
+    <section>
+      <h2>3. Message stream (SSE) <span class="badge">POST /message-stream</span></h2>
+      <p class="hint">Giống widget AI: đọc luồng <code>data: {...}</code>.</p>
+      <div class="grid2">
+        <div>
+          <label>guest_id</label>
+          <input type="text" id="streamGuest" value="ui-test-guest-001" />
+        </div>
+        <div>
+          <label>nội dung</label>
+          <input type="text" id="streamContent" value="Tôi tên Hoàng ở Hà Nội" />
+        </div>
+      </div>
+      <div>
+        <label>Đầu ra mong đợi (tùy chọn)</label>
+        <textarea id="streamExpect" placeholder="Ví dụ: type">content</textarea>
+      </div>
+      <button type="button" id="btnStream">Chạy stream</button>
+      <div class="result hidden" id="outStream"></div>
+    </section>
+
+    <section>
+      <h2>4. Lịch sử <span class="badge">GET /history</span></h2>
+      <div>
+        <label>guest_id</label>
+        <input type="text" id="histGuest" value="ui-test-guest-001" />
+      </div>
+      <div>
+        <label>Đầu ra mong đợi (tùy chọn)</label>
+        <textarea id="histExpect" placeholder="messages">messages</textarea>
+      </div>
+      <button type="button" id="btnHistory">Chạy</button>
+      <div class="result hidden" id="outHistory"></div>
+    </section>
+
+    <section>
+      <h2>5. Edge: tin không có hội thoại <span class="badge">POST /message → 404</span></h2>
+      <div>
+        <label>guest_id (chưa từng /start)</label>
+        <input type="text" id="edgeGuest" value="never-started-xyz-999" />
+      </div>
+      <div>
+        <label>Đầu ra mong đợi</label>
+        <textarea id="edgeExpect">404</textarea>
+      </div>
+      <button type="button" id="btnEdge">Chạy</button>
+      <div class="result hidden" id="outEdge"></div>
+    </section>
+
+    <section id="pytestSection" class="hidden">
+      <h2>6. Pytest (máy chủ) <span class="badge">POST /api/v1/dev/pytest/run</span></h2>
+      <p class="hint">Chỉ bật khi env <code>ENABLE_TEST_RUNNER_UI=true</code>. Chạy pytest trên server backend.</p>
+      <div>
+        <label>Tham số pytest (mỗi dòng một token, hoặc một dòng cách bằng khoảng trắng)</label>
+        <textarea id="pytestArgs" style="min-height: 88px;">tests/test_chatbot_api.py
+-q
+--tb=short</textarea>
+      </div>
+      <button type="button" id="btnPytest">Chạy pytest</button>
+      <div class="result hidden" id="outPytest"></div>
+    </section>
+  </main>
+
+  <script>
+    const LS = "chatApiTestUi";
+
+    function loadCfg() {
+      try {
+        const j = JSON.parse(localStorage.getItem(LS) || "{}");
+        if (j.baseUrl) document.getElementById("baseUrl").value = j.baseUrl;
+        if (j.orgId != null) document.getElementById("orgId").value = j.orgId;
+      } catch (_) {}
+    }
+
+    function saveCfg() {
+      localStorage.setItem(LS, JSON.stringify({
+        baseUrl: document.getElementById("baseUrl").value.trim(),
+        orgId: document.getElementById("orgId").value.trim(),
+      }));
+      alert("Đã lưu.");
+    }
+
+    function orgPayload() {
+      const o = document.getElementById("orgId").value.trim();
+      return o ? { org_id: o } : {};
+    }
+
+    function base() {
+      return document.getElementById("baseUrl").value.replace(/\/$/, "");
+    }
+
+    function showResult(el, status, bodyText, expectStr, passFn) {
+      el.classList.remove("hidden");
+      let pass = true;
+      let note = "";
+      if (expectStr && expectStr.trim()) {
+        const exp = expectStr.trim();
+        if (exp === "404") pass = status === 404;
+        else pass = passFn ? passFn(exp) : bodyText.includes(exp);
+        note = pass
+          ? '<p class="pass">Khớp kỳ vọng</p>'
+          : '<p class="fail">Không khớp kỳ vọng</p>';
+      } else {
+        note = '<p class="hint">Không kiểm tra kỳ vọng</p>';
+      }
+      el.innerHTML =
+        note +
+        '<p><span class="pill ' + (status >= 200 && status < 300 || status === 404 ? "ok" : "bad") + '">HTTP ' + status + "</span></p>" +
+        "<pre>" + escapeHtml(bodyText.slice(0, 120000)) + "</pre>";
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    document.getElementById("saveCfg").addEventListener("click", saveCfg);
+
+    document.getElementById("btnStart").addEventListener("click", async () => {
+      const el = document.getElementById("outStart");
+      const payload = {
+        guest_id: document.getElementById("startGuest").value.trim(),
+        channel: document.getElementById("startChannel").value.trim() || "widget",
+        ...orgPayload(),
+      };
+      try {
+        const r = await fetch(base() + "/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const t = await r.text();
+        showResult(el, r.status, t, document.getElementById("startExpect").value, (exp) => {
+          try {
+            const j = JSON.parse(t);
+            return JSON.stringify(j).includes(exp);
+          } catch {
+            return t.includes(exp);
+          }
+        });
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi mạng: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    document.getElementById("btnMessage").addEventListener("click", async () => {
+      const el = document.getElementById("outMessage");
+      const payload = {
+        guest_id: document.getElementById("msgGuest").value.trim(),
+        content: document.getElementById("msgContent").value,
+        ...orgPayload(),
+      };
+      try {
+        const r = await fetch(base() + "/message", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const t = await r.text();
+        showResult(el, r.status, t, document.getElementById("msgExpect").value);
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi mạng: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    document.getElementById("btnStream").addEventListener("click", async () => {
+      const el = document.getElementById("outStream");
+      const payload = {
+        guest_id: document.getElementById("streamGuest").value.trim(),
+        content: document.getElementById("streamContent").value,
+        ...orgPayload(),
+      };
+      try {
+        const r = await fetch(base() + "/message-stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const raw = await r.text();
+        showResult(el, r.status, raw, document.getElementById("streamExpect").value);
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi mạng: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    document.getElementById("btnHistory").addEventListener("click", async () => {
+      const el = document.getElementById("outHistory");
+      const g = document.getElementById("histGuest").value.trim();
+      const params = new URLSearchParams({ guest_id: g });
+      const o = document.getElementById("orgId").value.trim();
+      if (o) params.set("org_id", o);
+      try {
+        const r = await fetch(base() + "/history?" + params.toString());
+        const t = await r.text();
+        showResult(el, r.status, t, document.getElementById("histExpect").value);
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi mạng: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    document.getElementById("btnEdge").addEventListener("click", async () => {
+      const el = document.getElementById("outEdge");
+      const payload = {
+        guest_id: document.getElementById("edgeGuest").value.trim(),
+        content: "Hello!",
+        ...orgPayload(),
+      };
+      try {
+        const r = await fetch(base() + "/message", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const t = await r.text();
+        showResult(el, r.status, t, document.getElementById("edgeExpect").value, (exp) => {
+          if (exp === "404") return r.status === 404;
+          return t.includes(exp);
+        });
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi mạng: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    async function probePytest() {
+      const root = document.getElementById("baseUrl").value.replace(/\/api\/v1\/chat\/?$/, "");
+      try {
+        const r = await fetch(root + "/api/v1/dev/pytest/health", { method: "GET" });
+        if (r.ok) {
+          document.getElementById("pytestSection").classList.remove("hidden");
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("btnPytest").addEventListener("click", async () => {
+      const el = document.getElementById("outPytest");
+      const root = document.getElementById("baseUrl").value.replace(/\/api\/v1\/chat\/?$/, "");
+      const raw = document.getElementById("pytestArgs").value;
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let args = [];
+      if (lines.length === 1 && lines[0].includes(" ")) {
+        args = lines[0].split(/\s+/);
+      } else {
+        args = lines;
+      }
+      try {
+        const r = await fetch(root + "/api/v1/dev/pytest/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pytest_args: args }),
+        });
+        const j = await r.json().catch(() => ({}));
+        const text = JSON.stringify(j, null, 2);
+        const expect = j.returncode === 0 ? "returncode" : "";
+        el.classList.remove("hidden");
+        const pass = r.ok && j.returncode === 0;
+        el.innerHTML =
+          (pass ? '<p class="pass">pytest exit 0</p>' : '<p class="fail">pytest lỗi hoặc endpoint tắt</p>') +
+          '<p><span class="pill ' + (r.ok ? "ok" : "bad") + '">HTTP ' + r.status + "</span></p>" +
+          "<pre>" + escapeHtml(text) + "</pre>";
+      } catch (e) {
+        el.classList.remove("hidden");
+        el.innerHTML = '<p class="fail">Lỗi: ' + escapeHtml(String(e)) + "</p>";
+      }
+    });
+
+    loadCfg();
+    probePytest();
+    document.getElementById("baseUrl").addEventListener("change", probePytest);
+  </script>
+</body>
+</html>

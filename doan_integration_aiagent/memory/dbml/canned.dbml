@@ -1,0 +1,17 @@
+// Group: canned (color #7F8C8D on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: canned_responses
+
+Table canned_responses {
+  id uuid [pk]
+  organization_id uuid [not null]
+  shortcut varchar(50) [not null]
+  title varchar(255) [not null]
+  content text [not null]
+  tags varchar[]
+  usage_count integer [not null]
+  is_active boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}

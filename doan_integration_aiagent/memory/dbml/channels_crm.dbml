@@ -1,0 +1,50 @@
+// Group: channels_crm (color #16A085 on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: channel_connections, customers, contacts
+
+Table channel_connections {
+  id uuid [pk]
+  organization_id uuid [not null]
+  channel json [not null]
+  channel_external_id varchar(255)
+  access_token_encrypted text
+  refresh_token_encrypted text
+  verify_token varchar(255)
+  token_expires_at timestamptz
+  status json [not null]
+  last_error text
+  config jsonb [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  channel_app_id varchar(255)
+  app_secret_encrypted text
+}
+
+Table customers {
+  id uuid [pk]
+  organization_id uuid [not null]
+  external_id varchar(255)
+  name varchar(255)
+  email varchar(255)
+  phone varchar(50)
+  extra_data json
+  first_contact timestamptz [not null]
+  last_contact timestamptz [not null]
+  created_at timestamptz [not null]
+}
+
+Table contacts {
+  id uuid [pk]
+  organization_id uuid [not null]
+  conversation_id uuid [not null]
+  name varchar(255)
+  email varchar(255)
+  phone varchar(50)
+  address text
+  is_verified boolean
+  verified_by uuid
+  source varchar(50)
+  created_at timestamp without time zone
+  updated_at timestamp without time zone
+}

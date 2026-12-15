@@ -1,0 +1,148 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: chatbot-ollama
+    restart: always
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=http://127.0.0.1:11434 ollama list >/dev/null 2>&1"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+    networks:
+      - chatbot-network
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: chatbot-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "
+      set -eu;
+      if ollama list | grep -E '^nomic-embed-text([[:space:]]|$)' >/dev/null 2>&1; then
+        echo 'nomic-embed-text already exists, skip pull';
+        exit 0;
+      fi;
+      for _ in 1 2 3 4 5; do
+        echo 'Pulling nomic-embed-text';
+        if ollama pull nomic-embed-text; then
+          echo 'Pull success';
+          exit 0;
+        fi;
+        sleep 5;
+      done;
+      echo 'WARN: Failed to pull nomic-embed-text after retries, continue startup';
+      exit 0
+      "
+    restart: "no"
+    networks:
+      - chatbot-network
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chatbot-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: chatbot
+      POSTGRES_USER: chatbot
+      POSTGRES_PASSWORD: chatbot_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatbot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chatbot-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: chatbot-redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chatbot-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chatbot-backend
+    restart: always
+    env_file: .env
+    environment:
+      # Override hostnames: localhost -> Docker service names
+      - DATABASE_URL=postgresql+asyncpg://chatbot:chatbot_password@postgres:5432/chatbot
+      - REDIS_URL=redis://redis:6379/0
+      - APP_ENV=production
+      - DEBUG=false
+      - AUTO_SEED=${AUTO_SEED:-true}
+    volumes:
+      - upload_data:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             python -c \"
+      import asyncio
+      from seed_data import seed_data
+      import os
+      if os.environ.get('AUTO_SEED', 'true').lower() == 'true':
+          asyncio.run(seed_data())
+      \" &&
+             gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --workers 4 --timeout 120"
+    networks:
+      - chatbot-network
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      target: production
+    container_name: chatbot-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - chatbot-network
+
+volumes:
+  ollama_data:
+    driver: local
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  upload_data:
+    driver: local
+
+networks:
+  chatbot-network:
+    driver: bridge

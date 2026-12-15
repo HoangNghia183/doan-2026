@@ -1,0 +1,47 @@
+// Group: org_access (color #2980B9 on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: organizations, users, global_config
+
+Table organizations {
+  id uuid [pk]
+  name varchar(255) [not null]
+  slug varchar(100) [not null]
+  product_sync_config json
+  settings json [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  order_sync_config json
+}
+
+Table users {
+  id uuid [pk]
+  organization_id uuid [not null]
+  email varchar(255) [not null]
+  password_hash varchar(255) [not null]
+  full_name varchar(255)
+  role json [not null]
+  is_active boolean [not null]
+  last_login timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  is_online boolean [not null]
+  last_online_at timestamptz
+  phone varchar(50)
+  address text
+  facebook_url varchar(500)
+  avatar_url varchar(1000)
+  username varchar(100)
+}
+
+Table global_config {
+  id uuid [pk]
+  key varchar(100) [not null]
+  value jsonb
+  description text
+  updated_by uuid
+  updated_at timestamptz [not null]
+}
+
+Ref: global_config.updated_by > users.id
+Ref: users.organization_id > organizations.id

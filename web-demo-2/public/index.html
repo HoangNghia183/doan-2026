@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5ed">
+    <meta name="description" content="Nếp Studio — cửa hàng quần áo demo, đặt hàng và theo dõi đơn trực tuyến.">
+    <title>Nếp Studio | Cửa hàng quần áo</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <button class="skip-link" type="button" data-action="skip-content">Đến nội dung chính</button>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="Nếp Studio, trang chủ">Nếp Studio</a>
+        <nav id="site-nav" class="nav" aria-label="Điều hướng chính">
+          <a href="#catalog">Bộ sưu tập</a>
+          <a href="#orders" id="orders-link">Đơn hàng</a>
+        </nav>
+        <div class="header-actions">
+          <span id="account-links"></span>
+          <a class="cart-link" href="#cart" aria-label="Giỏ hàng, 0 sản phẩm">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+            <span class="cart-label">Giỏ hàng</span><span id="cart-count" class="cart-count" aria-hidden="true">0</span>
+          </a>
+          <button class="nav-toggle" type="button" data-action="toggle-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="view" class="wrap" tabindex="-1"><p class="loading">Đang tải cửa hàng…</p></main>
+    <footer class="site-footer">
+      <div class="wrap footer-content"><a class="brand" href="#home">Nếp Studio</a><span>Cửa hàng quần áo · Thanh toán mô phỏng</span></div>
+    </footer>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

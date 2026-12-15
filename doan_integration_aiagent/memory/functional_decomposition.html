@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Biểu đồ Phân Rã Chức Năng - Chatbot AI TMĐT</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background: #fff;
+      padding: 30px 20px 60px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 28px;
+      font-weight: bold;
+    }
+
+    .node {
+      display: inline-block;
+      border: 1.5px solid #4a86c8;
+      padding: 5px 10px;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.4;
+      white-space: pre-line;
+      background: #ddeef6;
+    }
+    .node.root { background: #9fbfd8; font-weight: bold; font-size: 12px; min-width: 260px; }
+    .node.lv1  { background: #b8d4e8; font-weight: bold; font-size: 11px; min-width: 120px; }
+    .node.lv2  { background: #cce0ef; min-width: 140px; font-size: 10.5px; }
+
+    .level-root { display: flex; flex-direction: column; align-items: center; }
+    .v-down        { width: 2px; height: 16px; background: #4a86c8; }
+    .drop-v        { width: 2px; height: 16px; background: #4a86c8; }
+    .lv1-bracket-v { width: 2px; height: 14px; background: #4a86c8; }
+
+    .lv1-row { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; }
+    .lv1-col { display: flex; flex-direction: column; align-items: center; padding: 0 16px; }
+
+    .bracket-wrap     { display: flex; flex-direction: row; align-items: stretch; }
+    .bracket-spine    { width: 2px; background: #4a86c8; flex-shrink: 0; }
+    .bracket-children { display: flex; flex-direction: column; align-items: flex-start; }
+    .bracket-item     { display: flex; flex-direction: row; align-items: center; }
+    .bracket-tick     { width: 14px; height: 2px; background: #4a86c8; flex-shrink: 0; }
+    .child-gap        { height: 6px; }
+  </style>
+</head>
+<body>
+
+<h2>Biểu đồ phân rã chức năng<br>Hệ thống Chatbot AI Tích hợp Thương mại Điện tử</h2>
+
+<div id="tree-root"></div>
+
+<script>
+const data = [
+  {
+    label: "Chức năng\nKhách hàng cuối",
+    children: [
+      "Khởi tạo hội thoại",
+      "Tư vấn sản phẩm\ndựa trên dữ liệu thực",
+      "Tra cứu thông tin\nđơn hàng",
+      "Yêu cầu hỗ trợ\ntừ nhân viên",
+      "Đánh giá chất lượng\nhỗ trợ"
+    ]
+  },
+  {
+    label: "Chức năng\nNhân viên hệ thống",
+    children: [
+      "Đăng nhập &\nquản lý trạng thái",
+      "Tiếp nhận &\nxử lý hội thoại",
+      "Sử dụng trợ lý\nAI nội bộ",
+      "Sử dụng câu\ntrả lời mẫu"
+    ]
+  },
+  {
+    label: "Chức năng\nQuản trị viên",
+    children: [
+      "Quản lý nhân viên",
+      "Cấu hình nhà\ncung cấp AI",
+      "Quản lý mẫu\ngợi nhắc AI",
+      "Quản lý cơ sở\ntri thức",
+      "Cấu hình & giám sát\nđồng bộ dữ liệu",
+      "Báo cáo &\nphân tích hiệu suất"
+    ]
+  }
+];
+
+function makeNode(text, cls) {
+  const el = document.createElement('div');
+  el.className = 'node ' + cls;
+  el.textContent = text;
+  return el;
+}
+
+function buildBracketList(items) {
+  const wrap = document.createElement('div');
+  wrap.className = 'bracket-wrap';
+
+  const spine = document.createElement('div');
+  spine.className = 'bracket-spine';
+
+  const col = document.createElement('div');
+  col.className = 'bracket-children';
+
+  items.forEach((label, idx) => {
+    if (idx > 0) {
+      const gap = document.createElement('div');
+      gap.className = 'child-gap';
+      col.appendChild(gap);
+    }
+    const row = document.createElement('div');
+    row.className = 'bracket-item';
+    const tick = document.createElement('div');
+    tick.className = 'bracket-tick';
+    row.appendChild(tick);
+    row.appendChild(makeNode(label, 'lv2'));
+    col.appendChild(row);
+  });
+
+  wrap.appendChild(spine);
+  wrap.appendChild(col);
+
+  requestAnimationFrame(() => { spine.style.height = col.offsetHeight + 'px'; });
+  return wrap;
+}
+
+function buildLv1Col(section) {
+  const colEl = document.createElement('div');
+  colEl.className = 'lv1-col';
+
+  const dropV = document.createElement('div');
+  dropV.className = 'drop-v';
+  colEl.appendChild(dropV);
+
+  colEl.appendChild(makeNode(section.label, 'lv1'));
+
+  if (section.children && section.children.length > 0) {
+    const vDown = document.createElement('div');
+    vDown.className = 'lv1-bracket-v';
+    colEl.appendChild(vDown);
+    colEl.appendChild(buildBracketList(section.children));
+  }
+
+  return colEl;
+}
+
+function build() {
+  const root = document.getElementById('tree-root');
+  const rootWrap = document.createElement('div');
+  rootWrap.className = 'level-root';
+
+  rootWrap.appendChild(makeNode('Hệ thống Chatbot AI\nTích hợp Thương mại Điện tử', 'root'));
+
+  const vDown = document.createElement('div');
+  vDown.className = 'v-down';
+  rootWrap.appendChild(vDown);
+
+  const hBar = document.createElement('div');
+  hBar.style.cssText = 'height:2px;background:#4a86c8;position:relative;';
+  rootWrap.appendChild(hBar);
+
+  const lv1Row = document.createElement('div');
+  lv1Row.className = 'lv1-row';
+  data.forEach(s => lv1Row.appendChild(buildLv1Col(s)));
+  rootWrap.appendChild(lv1Row);
+
+  root.appendChild(rootWrap);
+
+  setTimeout(() => {
+    const cols = lv1Row.querySelectorAll(':scope > .lv1-col');
+    if (cols.length < 2) return;
+
+    const wrapRect  = rootWrap.getBoundingClientRect();
+    const firstRect = cols[0].getBoundingClientRect();
+    const lastRect  = cols[cols.length - 1].getBoundingClientRect();
+
+    const left  = firstRect.left + firstRect.width  / 2 - wrapRect.left;
+    const right = lastRect.left  + lastRect.width   / 2 - wrapRect.left;
+
+    hBar.style.width      = (right - left) + 'px';
+    hBar.style.marginLeft = left + 'px';
+
+    document.querySelectorAll('.bracket-wrap').forEach(bw => {
+      const sp = bw.querySelector('.bracket-spine');
+      const ch = bw.querySelector('.bracket-children');
+      if (sp && ch) sp.style.height = ch.offsetHeight + 'px';
+    });
+  }, 200);
+}
+
+build();
+</script>
+</body>
+</html>

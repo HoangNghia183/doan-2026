@@ -1,0 +1,81 @@
+// Group: catalog (color #C0392B on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: product_categories, products, product_variants, product_field_definitions, product_field_values
+
+Table product_categories {
+  id uuid [pk]
+  organization_id uuid [not null]
+  source_cat_id varchar(255)
+  name varchar(500) [not null]
+  full_path varchar(2000)
+  description text
+  parent_id uuid
+  embedding vector
+  raw_data json
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table products {
+  id uuid [pk]
+  organization_id uuid [not null]
+  external_id varchar(255) [not null]
+  name varchar(500) [not null]
+  description text
+  images varchar[]
+  embedding vector(768)
+  extra_data json
+  is_active boolean [not null]
+  synced_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  thumbnail_url varchar(2000)
+  brand varchar(500)
+  base_price numeric
+  average_rating numeric
+  category_id uuid
+}
+
+Table product_variants {
+  id uuid [pk]
+  product_id uuid [not null]
+  sku varchar(255)
+  price varchar(50)
+  stock varchar(50)
+  attributes json
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  embedding vector
+}
+
+Table product_field_definitions {
+  id uuid [pk]
+  organization_id uuid [not null]
+  field_key varchar(100) [not null]
+  field_label varchar(200) [not null]
+  field_type json [not null]
+  is_required boolean [not null]
+  include_in_ai boolean [not null]
+  display_order integer [not null]
+  validation_rules json [not null]
+  default_value json
+  external_mapping_path varchar(500)
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table product_field_values {
+  id uuid [pk]
+  product_id uuid [not null]
+  field_definition_id uuid [not null]
+  value json
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Ref: products.category_id > product_categories.id
+Ref: product_categories.parent_id > product_categories.id
+Ref: product_field_values.field_definition_id > product_field_definitions.id
+Ref: product_field_values.product_id > products.id
+Ref: product_variants.product_id > products.id

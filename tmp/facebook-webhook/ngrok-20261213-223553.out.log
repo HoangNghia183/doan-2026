@@ -1,0 +1,63 @@
+t=2026-12-13T22:35:53+0700 lvl=info msg="no configuration paths supplied"
+t=2026-12-13T22:35:53+0700 lvl=info msg="using configuration at default config path" path=C:\Users\toila\AppData\Local\ngrok\ngrok.yml
+t=2026-12-13T22:35:53+0700 lvl=info msg="open config file" path=C:\Users\toila\AppData\Local\ngrok\ngrok.yml err=<nil>
+t=2026-12-13T22:35:53+0700 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-12-13T22:35:53+0700 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-12-13T22:35:53+0700 lvl=info msg="client session established" obj=tunnels.session
+t=2026-12-13T22:35:53+0700 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-12-13T22:35:54+0700 lvl=info msg=start pg=/api/tunnels id=3809fa23921af5e9
+t=2026-12-13T22:35:54+0700 lvl=info msg=end pg=/api/tunnels id=3809fa23921af5e9 status=200 dur=0s
+t=2026-12-13T22:35:54+0700 lvl=info msg="started tunnel" obj=tunnels name=command_line addr=http://127.0.0.1:8000 url=https://suitor-popper-frolic.ngrok-free.dev
+t=2026-12-13T22:35:54+0700 lvl=info msg=start pg=/api/tunnels id=0d2f19d1d6157987
+t=2026-12-13T22:35:54+0700 lvl=info msg=end pg=/api/tunnels id=0d2f19d1d6157987 status=200 dur=0s
+t=2026-12-13T22:36:10+0700 lvl=info msg=start pg=/api/tunnels id=b7f4feb599a11aa2
+t=2026-12-13T22:36:10+0700 lvl=info msg=end pg=/api/tunnels id=b7f4feb599a11aa2 status=200 dur=0s
+t=2026-12-13T22:36:11+0700 lvl=info msg="join connections" obj=join id=4b7e457d8bdc l=127.0.0.1:8000 r=[2405:4802:1cb8:c1b0:d865:4f95:c44f:1d9f]:62892
+t=2026-12-13T22:36:44+0700 lvl=info msg="join connections" obj=join id=3b290d4ea8a8 l=127.0.0.1:8000 r=183.80.97.246:2812
+t=2026-12-13T22:38:05+0700 lvl=info msg="join connections" obj=join id=373e62cb49a5 l=127.0.0.1:8000 r=[2a03:2880:7ff:45::]:58574
+t=2026-12-13T22:38:28+0700 lvl=info msg=start pg=/api/tunnels id=4aad7acc94746831
+t=2026-12-13T22:38:28+0700 lvl=info msg=end pg=/api/tunnels id=4aad7acc94746831 status=200 dur=565.9µs
+t=2026-12-13T22:38:46+0700 lvl=info msg=start pg=/api/tunnels id=9c09c29346de6b66
+t=2026-12-13T22:38:46+0700 lvl=info msg=end pg=/api/tunnels id=9c09c29346de6b66 status=200 dur=0s
+t=2026-12-13T22:40:43+0700 lvl=info msg=start pg=/api/tunnels id=38ce776734250829
+t=2026-12-13T22:40:43+0700 lvl=info msg=end pg=/api/tunnels id=38ce776734250829 status=200 dur=507.3µs
+t=2026-12-13T22:44:21+0700 lvl=info msg="join connections" obj=join id=88cf49c85b2a l=127.0.0.1:8000 r=[2a03:2880:2ff:8::]:40498
+t=2026-12-13T22:44:41+0700 lvl=info msg="join connections" obj=join id=0fd6c10bece7 l=127.0.0.1:8000 r=[2a03:2880:2ff:47::]:33306
+t=2026-12-13T22:44:44+0700 lvl=info msg="join connections" obj=join id=ad167d5558d3 l=127.0.0.1:8000 r=[2a03:2880:10ff:4b::]:58702
+t=2026-12-13T22:44:44+0700 lvl=info msg="join connections" obj=join id=36873d4a2c4d l=127.0.0.1:8000 r=[2a03:2880:10ff:47::]:33372
+t=2026-12-13T22:44:44+0700 lvl=info msg="join connections" obj=join id=85b4a1626731 l=127.0.0.1:8000 r=[2a03:2880:10ff:55::]:38346
+t=2026-12-13T22:44:44+0700 lvl=info msg="join connections" obj=join id=a589609c4cab l=127.0.0.1:8000 r=[2a03:2880:10ff:55::]:56414
+t=2026-12-13T22:45:19+0700 lvl=info msg="join connections" obj=join id=ad5cbe632fcb l=127.0.0.1:8000 r=[2a03:2880:2ff:55::]:57320
+t=2026-12-13T22:45:23+0700 lvl=info msg="join connections" obj=join id=0acb5465c9e7 l=127.0.0.1:8000 r=[2a03:2880:2ff:74::]:38994
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=d8c8bbfc9589 l=127.0.0.1:8000 r=[2a03:2880:10ff:71::]:58268
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=07a374ce3ead l=127.0.0.1:8000 r=[2a03:2880:10ff:71::]:52348
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=d0affd9da002 l=127.0.0.1:8000 r=[2a03:2880:10ff:4b::]:65298
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=2d24606edf07 l=127.0.0.1:8000 r=[2a03:2880:10ff:48::]:35886
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=5d3f554a63bb l=127.0.0.1:8000 r=[2a03:2880:10ff:4::]:35624
+t=2026-12-13T22:45:24+0700 lvl=info msg="join connections" obj=join id=4474b1ac24a2 l=127.0.0.1:8000 r=[2a03:2880:10ff:41::]:45948
+t=2026-12-14T00:08:19+0700 lvl=info msg="join connections" obj=join id=5dbee5c2614d l=127.0.0.1:8000 r=[2a03:2880:2ff:5e::]:61688
+t=2026-12-14T00:08:25+0700 lvl=info msg="join connections" obj=join id=49ee72559e9d l=127.0.0.1:8000 r=[2a03:2880:2ff:53::]:39346
+t=2026-12-14T00:08:38+0700 lvl=info msg="join connections" obj=join id=a85306638da5 l=127.0.0.1:8000 r=[2a03:2880:10ff:40::]:40564
+t=2026-12-14T00:08:38+0700 lvl=info msg="join connections" obj=join id=2c66f727e106 l=127.0.0.1:8000 r=[2a03:2880:10ff:71::]:49196
+t=2026-12-14T00:08:38+0700 lvl=info msg="join connections" obj=join id=664521f3a6a3 l=127.0.0.1:8000 r=[2a03:2880:10ff:40::]:37516
+t=2026-12-14T00:08:38+0700 lvl=info msg="join connections" obj=join id=3f5da2bcccd3 l=127.0.0.1:8000 r=[2a03:2880:10ff:72::]:53762
+t=2026-12-14T00:08:49+0700 lvl=info msg="join connections" obj=join id=4b0959c790b2 l=127.0.0.1:8000 r=[2a03:2880:2ff:3::]:52064
+t=2026-12-14T00:08:53+0700 lvl=info msg="join connections" obj=join id=a76921af7c4b l=127.0.0.1:8000 r=[2a03:2880:2ff:47::]:48318
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=d03dc06d0709 l=127.0.0.1:8000 r=[2a03:2880:10ff:5a::]:61880
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=bf5a75512c2a l=127.0.0.1:8000 r=[2a03:2880:10ff:51::]:33302
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=707f4cf1ae64 l=127.0.0.1:8000 r=[2a03:2880:10ff:5e::]:41276
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=acb886ff7b9d l=127.0.0.1:8000 r=[2a03:2880:10ff:54::]:60990
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=78ce410fb40b l=127.0.0.1:8000 r=[2a03:2880:10ff:54::]:40992
+t=2026-12-14T00:08:54+0700 lvl=info msg="join connections" obj=join id=61e894f797e3 l=127.0.0.1:8000 r=[2a03:2880:10ff:40::]:50816
+t=2026-12-14T00:09:01+0700 lvl=info msg="join connections" obj=join id=250f6b213e4a l=127.0.0.1:8000 r=[2a03:2880:2ff:4b::]:40270
+t=2026-12-14T00:09:06+0700 lvl=info msg="join connections" obj=join id=70b9408234ec l=127.0.0.1:8000 r=[2a03:2880:2ff:4f::]:40166
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=f174ceeef3a0 l=127.0.0.1:8000 r=[2a03:2880:10ff:58::]:35846
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=ac67b3c80a8d l=127.0.0.1:8000 r=[2a03:2880:10ff:58::]:35862
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=e013bb46828d l=127.0.0.1:8000 r=[2a03:2880:10ff:41::]:57872
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=eaf6ff878d83 l=127.0.0.1:8000 r=[2a03:2880:10ff:4a::]:52948
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=09d90bfa16b4 l=127.0.0.1:8000 r=[2a03:2880:10ff:4c::]:42486
+t=2026-12-14T00:09:08+0700 lvl=info msg="join connections" obj=join id=987967ebfc7d l=127.0.0.1:8000 r=[2a03:2880:10ff:50::]:38756
+t=2026-12-14T07:36:06+0700 lvl=info msg="INFO received stop request obj=app stopReq=\"{err:<nil> restart:false}\""
+t=2026-12-14T07:36:06+0700 lvl=info msg="session closing" obj=tunnels.session err=<nil>
+t=2026-12-14T07:36:06+0700 lvl=info msg="no more state changes" obj=tunnels.session
+t=2026-12-14T07:36:06+0700 lvl=info msg="accept failed" obj=tunnels.session obj=csess id=2b1b4479bc0d err="reconnecting session closed"

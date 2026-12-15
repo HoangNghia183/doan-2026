@@ -1,0 +1,1585 @@
+{
+  "runAt": "2026-12-13T21:41:12.597Z",
+  "groups": [
+    {
+      "flow": "Tư vấn sản phẩm",
+      "tasksPassed": 13,
+      "tasks": 13,
+      "contextPassed": 12,
+      "contextTurns": 12,
+      "unintended": 0,
+      "nonOrderTurns": 25
+    },
+    {
+      "flow": "Tra cứu đơn",
+      "tasksPassed": 14,
+      "tasks": 14,
+      "contextPassed": 8,
+      "contextTurns": 8,
+      "unintended": 0,
+      "nonOrderTurns": 23
+    },
+    {
+      "flow": "Đặt hàng",
+      "tasksPassed": 13,
+      "tasks": 13,
+      "contextPassed": 30,
+      "contextTurns": 30,
+      "unintended": 0,
+      "nonOrderTurns": 14
+    },
+    {
+      "flow": "Tổng",
+      "tasksPassed": 40,
+      "tasks": 40,
+      "contextPassed": 50,
+      "contextTurns": 50,
+      "unintended": 0,
+      "nonOrderTurns": 62
+    }
+  ],
+  "results": [
+    {
+      "id": "TV01",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Danh sách tai nghe và xem bằng số",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Trả đúng tai nghe còn hàng theo danh mục",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "1",
+          "expected": "Mở chi tiết Xiaomi Redmi Buds 6, không phát sinh đơn nháp",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV02",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Xem bằng lệnh chọn và mã SKU",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe đang bán",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "chon mau 1",
+          "expected": "Xem đúng mẫu đầu danh sách",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "MM-CH520",
+          "expected": "Xem Sony WH-CH520 trong danh sách",
+          "observed": "Sony WH-CH520 (Áp tai (on-ear)) — 1.090.000 ₫.\nKiểu đeo: Áp tai (on-ear)\nKết nối: Bluetooth 5.2\nChống ồn: Cách âm thụ động\nThời lượng nghe: Tối đa 50 giờ\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV03",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Ngân sách điện thoại và thứ tự giá",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn mua điện thoại trong khoảng 25tr",
+          "expected": "Mẫu còn hàng không vượt 25 triệu, xếp giá giảm dần",
+          "observed": "Mạch Mobile gợi ý các mẫu điện thoại đang có hàng:\n1. iPhone 17 (MM-IP17) — 23.990.000 ₫\n2. iPhone 16 Plus (MM-IP16P) — 20.490.000 ₫\n3. Galaxy S25 (MM-S25) — 19.490.000 ₫\n4. iPhone 16 (MM-IP16) — 18.990.000 ₫\n5. Google Pixel 9 (MM-P9) — 14.990.000 ₫\n6. iPhone 16e (MM-IP16E) — 13.990.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV04",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Tư vấn game nặng khi chưa có ngân sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Giới thiệu điện thoại để chơi game",
+          "expected": "Ưu tiên ba mẫu chip mạnh và hỏi thêm game, ngân sách",
+          "observed": "Các mẫu mình ưu tiên cho nhu cầu chơi game, dựa trên chip và màn hình:\n1. Bạn có thể cân nhắc Galaxy S25 (256 GB · Bạc Shadow) — 19.490.000 ₫. Chip Snapdragon 8 Elite for Galaxy, để bạn đối chiếu với yêu cầu cấu hình của game; Màn hình Dynamic AMOLED 2X 6,2 inch, cho không gian hiển thị khi chơi hoặc xem nội dung.\n2. Một lựa chọn khác là Galaxy S25 Ultra (256 GB · Titan xám) — 27.990.000 ₫. Tần số quét 120 Hz, để chuyển động trông mượt hơn ở nội dung hỗ trợ; RAM 12 GB, hữu ích khi chuyển giữa game và ứng dụng.\n3. Mẫu đáng xem thêm là iPhone 17 (256 GB · Xanh sương) — 23.990.000 ₫. Dung lượng 256 GB, để dành chỗ cho game và các bản cập nhật; Pin Xem video đến 30 giờ theo Apple, để bạn cân nhắc theo nhu cầu sử dụng.\nBạn thường chơi game nào và dự kiến chi bao nhiêu để mình lọc thêm ạ?",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV05",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Genshin và cập nhật ngân sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu điện thoại để chơi game",
+          "expected": "Có bước làm rõ nhu cầu chơi game",
+          "observed": "Các mẫu mình ưu tiên cho nhu cầu chơi game, dựa trên chip và màn hình:\n1. Bạn có thể cân nhắc Galaxy S25 (256 GB · Bạc Shadow) — 19.490.000 ₫. Chip Snapdragon 8 Elite for Galaxy, để bạn đối chiếu với yêu cầu cấu hình của game; Màn hình Dynamic AMOLED 2X 6,2 inch, cho không gian hiển thị khi chơi hoặc xem nội dung.\n2. Một lựa chọn khác là Galaxy S25 Ultra (256 GB · Titan xám) — 27.990.000 ₫. Tần số quét 120 Hz, để chuyển động trông mượt hơn ở nội dung hỗ trợ; RAM 12 GB, hữu ích khi chuyển giữa game và ứng dụng.\n3. Mẫu đáng xem thêm là iPhone 17 (256 GB · Xanh sương) — 23.990.000 ₫. Dung lượng 256 GB, để dành chỗ cho game và các bản cập nhật; Pin Xem video đến 30 giờ theo Apple, để bạn cân nhắc theo nhu cầu sử dụng.\nBạn thường chơi game nào và dự kiến chi bao nhiêu để mình lọc thêm ạ?",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "chơi Genshin, tầm 15 triệu",
+          "expected": "Giữ nhu cầu chơi game, gợi ý Genshin dưới trần 15 triệu",
+          "observed": "Để chơi Genshin Impact với ngân sách tối đa 15.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc iPhone 16e (128 GB · Đen) — 13.990.000 ₫. Apple A18 và RAM 8 GB, cấu hình mình ưu tiên cho Genshin Impact. Bộ nhớ 128 GB cho game và các bản cập nhật.\n2. Một lựa chọn khác là Google Pixel 9 (128 GB · Xanh bạc hà) — 14.990.000 ₫. Google Tensor G4 và RAM 12 GB. Nên bắt đầu ở mức đồ họa thấp rồi điều chỉnh theo trải nghiệm. Bộ nhớ 128 GB cho game và các bản cập nhật.\n3. Mẫu đáng xem thêm là Galaxy A56 5G (256 GB · Xám) — 9.490.000 ₫. Exynos 1580 và RAM 8 GB. Nên bắt đầu ở mức đồ họa thấp rồi điều chỉnh theo trải nghiệm. Bộ nhớ 256 GB cho game và các bản cập nhật.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Dưới 10 triệu thôi",
+          "expected": "Giữ Genshin, cập nhật giá dưới 10 triệu và có lý do",
+          "observed": "Để chơi Genshin Impact với ngân sách dưới 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Galaxy A56 5G (256 GB · Xám) — 9.490.000 ₫. Exynos 1580 và RAM 8 GB. Nên bắt đầu ở mức đồ họa thấp rồi điều chỉnh theo trải nghiệm. Bộ nhớ 256 GB cho game và các bản cập nhật.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV06",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Hai game dùng chung ngân sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "mình chơi cả PUBG Mobile và Liên Quân, tầm 10 triệu",
+          "expected": "Mỗi mẫu đáp ứng cả hai cấu hình tư vấn và có hai lý do riêng",
+          "observed": "Để chơi cả PUBG Mobile và Liên Quân Mobile với ngân sách tối đa 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Galaxy A56 5G (128 GB · Hồng phấn) — 8.490.000 ₫.\nPUBG Mobile — Exynos 1580, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\nLiên Quân Mobile — Màn hình 120 Hz có lợi khi rê bản đồ hoặc giao tranh nếu Liên Quân hỗ trợ mức khung hình tương ứng.\n2. Một lựa chọn khác là Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫.\nPUBG Mobile — Snapdragon 6 Gen 3, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\nLiên Quân Mobile — Màn hình 120 Hz có lợi khi rê bản đồ hoặc giao tranh nếu Liên Quân hỗ trợ mức khung hình tương ứng.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Dưới 7 triệu thôi",
+          "expected": "Giữ cả hai game, chỉ còn Galaxy A36 5G",
+          "observed": "Để chơi cả PUBG Mobile và Liên Quân Mobile với ngân sách dưới 7.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫.\nPUBG Mobile — Snapdragon 6 Gen 3, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\nLiên Quân Mobile — Màn hình 120 Hz có lợi khi rê bản đồ hoặc giao tranh nếu Liên Quân hỗ trợ mức khung hình tương ứng.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV07",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Hỏi bảo hành mẫu vừa xem",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "xem mẫu 2",
+          "expected": "Xem Sony WH-CH520",
+          "observed": "Sony WH-CH520 (Áp tai (on-ear)) — 1.090.000 ₫.\nKiểu đeo: Áp tai (on-ear)\nKết nối: Bluetooth 5.2\nChống ồn: Cách âm thụ động\nThời lượng nghe: Tối đa 50 giờ\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Mẫu này bảo hành bao lâu?",
+          "expected": "Nhớ mẫu Sony và trả chính sách 12 tháng",
+          "observed": "Thông tin bảo hành của Sony WH-CH520 (Áp tai (on-ear)): Bảo hành cửa hàng 12 tháng kể từ ngày nhận máy, áp dụng cho lỗi phần cứng phát sinh khi sử dụng bình thường. Không áp dụng cho hư hỏng do va đập, vào nước hoặc tự ý tháo sửa. Liên hệ Mạch Mobile và cung cấp mã đơn để được kiểm tra.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV08",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Không có sản phẩm theo ngân sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Giới thiệu tai nghe dưới 100 nghìn",
+          "expected": "Báo không có mẫu phù hợp",
+          "observed": "Hiện Mạch Mobile chưa có tai nghe còn hàng phù hợp với yêu cầu này. Bạn có muốn đổi điều kiện tìm không?",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV09",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Khoảng giá chơi game và thứ tự ưu tiên",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Điện thoại chơi game từ 20 đến 25tr",
+          "expected": "Chỉ có iPhone 17 và iPhone 16 Plus trong khoảng giá",
+          "observed": "Các mẫu mình ưu tiên cho nhu cầu chơi game, dựa trên chip và màn hình:\n1. Bạn có thể cân nhắc iPhone 17 (256 GB · Xanh sương) — 23.990.000 ₫. Chip Apple A19, để bạn đối chiếu với yêu cầu cấu hình của game; Màn hình Super Retina XDR OLED 6,3 inch, cho không gian hiển thị khi chơi hoặc xem nội dung.\n2. Một lựa chọn khác là iPhone 16 Plus (128 GB · Xanh lưu ly) — 20.490.000 ₫. Tần số quét 60 Hz, để chuyển động trông mượt hơn ở nội dung hỗ trợ; RAM 8 GB, hữu ích khi chuyển giữa game và ứng dụng.\nBạn thường chơi game nào để mình lọc thêm ạ?",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV10",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Đổi game và giữ ngân sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tìm điện thoại dưới 10 triệu",
+          "expected": "Giá dưới 10 triệu theo thứ tự giảm dần",
+          "observed": "Mạch Mobile gợi ý các mẫu điện thoại đang có hàng:\n1. Galaxy A56 5G (MM-A56-256) — 9.490.000 ₫\n2. Galaxy A56 5G (MM-A56) — 8.490.000 ₫\n3. Galaxy A36 5G (MM-A36) — 6.790.000 ₫\n4. Redmi Note 14 (MM-N14) — 4.690.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "chơi PUBG",
+          "expected": "Giữ ngân sách, gợi ý Galaxy A56 và A36",
+          "observed": "Để chơi PUBG Mobile với ngân sách dưới 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Galaxy A56 5G (128 GB · Hồng phấn) — 8.490.000 ₫. Exynos 1580, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\n2. Một lựa chọn khác là Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫. Snapdragon 6 Gen 3, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Còn Free Fire thì sao?",
+          "expected": "Vẫn dưới 10 triệu, đưa Redmi Note 14 lên đầu theo chi phí",
+          "observed": "Để chơi Free Fire với ngân sách dưới 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Redmi Note 14 (128 GB · Tím) — 4.690.000 ₫. MediaTek Helio G99-Ultra, RAM 6 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.\n2. Một lựa chọn khác là Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫. Snapdragon 6 Gen 3, RAM 8 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.\n3. Mẫu đáng xem thêm là Galaxy A56 5G (128 GB · Hồng phấn) — 8.490.000 ₫. Exynos 1580, RAM 8 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV11",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Lọc sạc theo cả dung lượng và công suất",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Sạc dự phòng từ 25.000 mAh, công suất từ 100 W",
+          "expected": "Chỉ có Anker A1695 thỏa cả hai ngưỡng",
+          "observed": "Mạch Mobile gợi ý các mẫu sạc dự phòng đang có hàng:\n1. Anker A1695 25.000 mAh 165 W (MM-A1695) — 1.990.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV12",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Xem mẫu ngoài phạm vi danh sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe còn hàng",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "xem mẫu 9",
+          "expected": "Hỏi lại số thứ tự hoặc tên mẫu, không mở bản nháp",
+          "observed": "Bạn cho mình số thứ tự hoặc tên máy trong danh sách vừa gợi ý nhé.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TV13",
+      "flow": "Tư vấn sản phẩm",
+      "scenario": "Đổi game sau khi đã chọn hai game",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "mình chơi cả PUBG Mobile và Liên Quân, tầm 10 triệu",
+          "expected": "Gợi ý máy đáp ứng cả hai game",
+          "observed": "Để chơi cả PUBG Mobile và Liên Quân Mobile với ngân sách tối đa 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Galaxy A56 5G (128 GB · Hồng phấn) — 8.490.000 ₫.\nPUBG Mobile — Exynos 1580, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\nLiên Quân Mobile — Màn hình 120 Hz có lợi khi rê bản đồ hoặc giao tranh nếu Liên Quân hỗ trợ mức khung hình tương ứng.\n2. Một lựa chọn khác là Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫.\nPUBG Mobile — Snapdragon 6 Gen 3, RAM 8 GB. Khi chơi PUBG Mobile, nên bắt đầu với đồ họa thấp và chọn mức khung hình game hỗ trợ trên máy.\nLiên Quân Mobile — Màn hình 120 Hz có lợi khi rê bản đồ hoặc giao tranh nếu Liên Quân hỗ trợ mức khung hình tương ứng.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Chơi Free Fire thôi",
+          "expected": "Giữ ngân sách và chuyển tiêu chí sang Free Fire",
+          "observed": "Để chơi Free Fire với ngân sách tối đa 10.000.000 ₫, mình gợi ý các mẫu còn hàng sau:\n1. Bạn có thể cân nhắc Redmi Note 14 (128 GB · Tím) — 4.690.000 ₫. MediaTek Helio G99-Ultra, RAM 6 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.\n2. Một lựa chọn khác là Galaxy A36 5G (128 GB · Tím Hologram) — 6.790.000 ₫. Snapdragon 6 Gen 3, RAM 8 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.\n3. Mẫu đáng xem thêm là Galaxy A56 5G (128 GB · Hồng phấn) — 8.490.000 ₫. Exynos 1580, RAM 8 GB cho nhu cầu chơi Free Fire với chi phí thấp. Bộ nhớ 128 GB để cài game và tải thêm tài nguyên.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC01",
+      "flow": "Tra cứu đơn",
+      "scenario": "Danh sách đúng chủ tài khoản",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có bao nhiêu đơn hàng?",
+          "expected": "Có 2 đơn của An và không hiện đơn của Linh",
+          "observed": "Bạn có 2 đơn hàng:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC02",
+      "flow": "Tra cứu đơn",
+      "scenario": "Đơn chưa hoàn thành",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Hiện tại tôi đang có đơn hàng nào chưa hoàn thành?",
+          "expected": "Chỉ MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng chưa hoàn thành:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC03",
+      "flow": "Tra cứu đơn",
+      "scenario": "Đơn đang giao",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Đơn nào đang giao?",
+          "expected": "MM-1002 có trạng thái Đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC04",
+      "flow": "Tra cứu đơn",
+      "scenario": "Đã xác nhận và chưa thanh toán",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Đơn hàng đã xác nhận và chưa thanh toán",
+          "expected": "MM-1003 đáp ứng cả trạng thái và điều kiện thanh toán",
+          "observed": "Bạn có 1 đơn hàng đã xác nhận và chưa thanh toán:\nMM-1003 · Đã xác nhận · Galaxy S25 Ultra × 1 · 27.990.000 ₫ · Thanh toán khi nhận hàng",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC05",
+      "flow": "Tra cứu đơn",
+      "scenario": "Tra cứu mã thuộc tài khoản khác",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tra cứu đơn MM-1001",
+          "expected": "Báo không tìm thấy và không trả chi tiết đơn của An",
+          "observed": "Không tìm thấy mã đơn đó trong tài khoản của bạn.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC06",
+      "flow": "Tra cứu đơn",
+      "scenario": "Tra cứu theo mã của chính mình",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "MM-1002 đã giao chưa?",
+          "expected": "Hiển thị đúng mã và trạng thái Đang giao",
+          "observed": "Bạn có 1 đơn hàng:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC07",
+      "flow": "Tra cứu đơn",
+      "scenario": "Đổi bộ lọc ở lượt sau",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn đơn đã giao thì sao?",
+          "expected": "Chuyển bộ lọc sang đã giao, chỉ MM-1001",
+          "observed": "Bạn có 1 đơn hàng đã giao:\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC08",
+      "flow": "Tra cứu đơn",
+      "scenario": "Câu hỏi rút gọn dựa vào lượt trước",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn đã giao thì sao?",
+          "expected": "Hiểu vẫn đang hỏi về đơn, chỉ MM-1001",
+          "observed": "Bạn có 1 đơn hàng đã giao:\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC09",
+      "flow": "Tra cứu đơn",
+      "scenario": "Câu rút gọn về thanh toán",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Đơn nào đã xác nhận?",
+          "expected": "MM-1003 đã xác nhận",
+          "observed": "Bạn có 1 đơn hàng đã xác nhận:\nMM-1003 · Đã xác nhận · Galaxy S25 Ultra × 1 · 27.990.000 ₫ · Thanh toán khi nhận hàng",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn chưa thanh toán thì sao?",
+          "expected": "Chỉ MM-1003 theo trạng thái chưa thanh toán",
+          "observed": "Bạn có 1 đơn hàng chưa thanh toán:\nMM-1003 · Đã xác nhận · Galaxy S25 Ultra × 1 · 27.990.000 ₫ · Thanh toán khi nhận hàng",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC10",
+      "flow": "Tra cứu đơn",
+      "scenario": "Câu rút gọn kết hợp hai điều kiện",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có bao nhiêu đơn hàng?",
+          "expected": "Hai đơn của An",
+          "observed": "Bạn có 2 đơn hàng:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn đã giao và đã thanh toán?",
+          "expected": "Chỉ MM-1001 thỏa cả hai điều kiện",
+          "observed": "Bạn có 1 đơn hàng đã giao và đã thanh toán:\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC11",
+      "flow": "Tra cứu đơn",
+      "scenario": "Câu rút gọn ở phiên mới",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Còn đã giao thì sao?",
+          "expected": "Phiên mới chưa có ngữ cảnh tra cứu, không suy diễn đơn",
+          "observed": "API thương mại trả handled=false.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC12",
+      "flow": "Tra cứu đơn",
+      "scenario": "Đổi chủ đề trước câu rút gọn",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Giới thiệu tai nghe",
+          "expected": "Chuyển sang tư vấn tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Còn đã giao thì sao?",
+          "expected": "Đã đổi chủ đề, không dùng bộ lọc đơn từ lượt cũ",
+          "observed": "API thương mại trả handled=false.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC13",
+      "flow": "Tra cứu đơn",
+      "scenario": "Hai lượt rút gọn liên tiếp",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn đã giao thì sao?",
+          "expected": "MM-1001 đã giao",
+          "observed": "Bạn có 1 đơn hàng đã giao:\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Còn đã thanh toán?",
+          "expected": "Dùng bộ lọc mới, hai đơn của An đã thanh toán",
+          "observed": "Bạn có 2 đơn hàng đã thanh toán:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán\nMM-1001 · Đã giao · iPhone 16 × 1 · 18.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "TC14",
+      "flow": "Tra cứu đơn",
+      "scenario": "Ngoài phạm vi tra cứu theo ngữ cảnh",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "MM-1002 đang giao",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Còn đã giao cho cửa hàng chưa?",
+          "expected": "Câu có nội dung ngoài bộ lọc, không tự truy vấn đơn của An",
+          "observed": "API thương mại trả handled=false.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH01",
+      "flow": "Đặt hàng",
+      "scenario": "Mua rõ ý định và giữ đúng mẫu",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "xem mẫu 2",
+          "expected": "Xem Sony, chưa mở đơn nháp",
+          "observed": "Sony WH-CH520 (Áp tai (on-ear)) — 1.090.000 ₫.\nKiểu đeo: Áp tai (on-ear)\nKết nối: Bluetooth 5.2\nChống ồn: Cách âm thụ động\nThời lượng nghe: Tối đa 50 giờ\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Đặt mẫu này",
+          "expected": "Chỉ lúc này mới mở đơn nháp đúng Sony",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 15.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH02",
+      "flow": "Đặt hàng",
+      "scenario": "Không đặt hàng khi chỉ đồng ý xem",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "chon mau 1",
+          "expected": "Mở chi tiết mẫu đầu",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Có",
+          "expected": "Đơn nháp chưa được tạo",
+          "observed": "API thương mại trả handled=false.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "message": "Hủy",
+          "expected": "Báo chưa có phiên đặt hàng",
+          "observed": "Bạn chưa có phiên đặt hàng nào đang mở.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH03",
+      "flow": "Đặt hàng",
+      "scenario": "Đặt theo số ngoài danh sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Đặt mẫu 9",
+          "expected": "Yêu cầu chỉ lại mẫu hợp lệ, chưa tạo bản nháp",
+          "observed": "Bạn cho mình số thứ tự trong danh sách hoặc tên mẫu muốn đặt nhé.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH04",
+      "flow": "Đặt hàng",
+      "scenario": "Hủy đơn nháp",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 15.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Hủy",
+          "expected": "Xóa bản nháp hiện tại và không ghi đơn",
+          "observed": "Đã dừng phiên đặt hàng. Bạn có thể nhắn “Tôi muốn đặt đơn hàng” để bắt đầu lại.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH05",
+      "flow": "Đặt hàng",
+      "scenario": "Số lượng vượt mức",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 15.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "99",
+          "expected": "Báo số lượng sai, giữ đúng mẫu và bước nhập số lượng",
+          "observed": "Lệnh không đúng (1/3). Nhập số lượng từ 1 đến 15.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH06",
+      "flow": "Đặt hàng",
+      "scenario": "Đặt hàng COD từ đầu đến cuối",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 15.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "2",
+          "expected": "Nhớ đúng SKU, lưu số lượng 2 và chuyển sang nhập số điện thoại",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "0901001005",
+          "expected": "Giữ 2 chiếc và chuyển sang nhập địa chỉ",
+          "observed": "Nhập địa chỉ nhận hàng. VD: 57 Vũ Trọng Phụng, Ba Đình, Hà Nội. Hãy nhập địa chỉ chính xác để chúng tôi có thể giao hàng tận tay đến bạn.",
+          "stepBefore": "phone",
+          "stepAfter": "address",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "message": "57B Đinh Tiên Hoàng, Phường Hoàn Kiếm, Hà Nội",
+          "expected": "Giữ đúng SKU và chuyển sang nhập mã giảm giá",
+          "observed": "Nhập mã giảm giá, nhắn “Xem mã dùng được” hoặc “Bỏ qua”.",
+          "stepBefore": "address",
+          "stepAfter": "coupon",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 5,
+          "message": "Bỏ qua",
+          "expected": "Báo giá đúng 2 chiếc Sony WH-CH520, chưa ghi đơn",
+          "observed": "Vui lòng kiểm tra đơn:\nSony WH-CH520 × 2\nTạm tính: 2.180.000 ₫\nGiảm giá: 0 ₫\nPhí vận chuyển: 25.000 ₫\nTổng thanh toán: 2.205.000 ₫\nNgười nhận: Nguyễn Minh An · +84901001005\n[Thông tin giao hàng thử nghiệm]\nNhắn “Xác nhận” để chọn phương thức thanh toán hoặc “Hủy” để dừng.",
+          "stepBefore": "coupon",
+          "stepAfter": "review",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 6,
+          "message": "Xác nhận",
+          "expected": "Chuyển sang chọn thanh toán, chưa ghi đơn",
+          "observed": "Bạn muốn thanh toán bằng cách nào?\n1. Thanh toán khi nhận hàng.\n2. Thanh toán trực tuyến.",
+          "stepBefore": "review",
+          "stepAfter": "payment",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 7,
+          "message": "Thanh toán khi nhận hàng",
+          "expected": "Ghi đúng 1 đơn COD, 2 sản phẩm, đúng tổng tiền",
+          "observed": "Đã đặt đơn MM-1CCA355A · Chờ xác nhận · 2.205.000 ₫\nThanh toán khi nhận hàng.",
+          "stepBefore": "payment",
+          "stepAfter": "done",
+          "ordersCreated": 1,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 8,
+          "message": "Thanh toán khi nhận hàng",
+          "expected": "Nhắc lại kết quả và không tạo đơn trùng",
+          "observed": "Đã đặt đơn MM-1CCA355A · Chờ xác nhận · 2.205.000 ₫\nThanh toán khi nhận hàng.",
+          "stepBefore": "done",
+          "stepAfter": "done",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH07",
+      "flow": "Đặt hàng",
+      "scenario": "Tạo đơn chờ thanh toán trực tuyến",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 13.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "2",
+          "expected": "Nhớ đúng SKU, lưu số lượng 2 và chuyển sang nhập số điện thoại",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "0901001005",
+          "expected": "Giữ 2 chiếc và chuyển sang nhập địa chỉ",
+          "observed": "Nhập địa chỉ nhận hàng. VD: 57 Vũ Trọng Phụng, Ba Đình, Hà Nội. Hãy nhập địa chỉ chính xác để chúng tôi có thể giao hàng tận tay đến bạn.",
+          "stepBefore": "phone",
+          "stepAfter": "address",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "message": "57B Đinh Tiên Hoàng, Phường Hoàn Kiếm, Hà Nội",
+          "expected": "Giữ đúng SKU và chuyển sang nhập mã giảm giá",
+          "observed": "Nhập mã giảm giá, nhắn “Xem mã dùng được” hoặc “Bỏ qua”.",
+          "stepBefore": "address",
+          "stepAfter": "coupon",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 5,
+          "message": "Bỏ qua",
+          "expected": "Báo giá đúng 2 chiếc Sony WH-CH520, chưa ghi đơn",
+          "observed": "Vui lòng kiểm tra đơn:\nSony WH-CH520 × 2\nTạm tính: 2.180.000 ₫\nGiảm giá: 0 ₫\nPhí vận chuyển: 25.000 ₫\nTổng thanh toán: 2.205.000 ₫\nNgười nhận: Nguyễn Minh An · +84901001005\n[Thông tin giao hàng thử nghiệm]\nNhắn “Xác nhận” để chọn phương thức thanh toán hoặc “Hủy” để dừng.",
+          "stepBefore": "coupon",
+          "stepAfter": "review",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 6,
+          "message": "Xác nhận",
+          "expected": "Chuyển sang chọn thanh toán, chưa ghi đơn",
+          "observed": "Bạn muốn thanh toán bằng cách nào?\n1. Thanh toán khi nhận hàng.\n2. Thanh toán trực tuyến.",
+          "stepBefore": "review",
+          "stepAfter": "payment",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 7,
+          "message": "Thanh toán trực tuyến",
+          "expected": "Ghi đúng 1 đơn chờ thanh toán, có QR và link",
+          "observed": "Đơn MM-01CF97CD · Chờ thanh toán · 2.205.000 ₫\nDùng liên kết hoặc quét QR để mở trang thanh toán trực tuyến. Link hết hạn sau 15 phút.",
+          "stepBefore": "payment",
+          "stepAfter": "done",
+          "ordersCreated": 1,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH08",
+      "flow": "Đặt hàng",
+      "scenario": "Câu phủ định khi đang xem",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "1",
+          "expected": "Mở chi tiết mẫu 1, chưa tạo đơn",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "Không muốn mua mẫu 1",
+          "expected": "Tôn trọng ý định không mua, không tạo đơn nháp",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH09",
+      "flow": "Đặt hàng",
+      "scenario": "Đặt mẫu theo số sau danh sách",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe, chưa tạo bản nháp",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Đặt mẫu 2",
+          "expected": "Mở bản nháp đúng mã Sony, đợi nhập số lượng",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 11.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "1",
+          "expected": "Hiểu là số lượng 1 của mẫu Sony đang đặt",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH10",
+      "flow": "Đặt hàng",
+      "scenario": "Số điện thoại sai khi đang đặt",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 11.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "1",
+          "expected": "Giữ đúng sản phẩm và chuyển sang nhập số điện thoại",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "1234",
+          "expected": "Giữ bản nháp ở bước số điện thoại để khách nhập lại",
+          "observed": "Lệnh không đúng (1/3). Số điện thoại chưa hợp lệ. Vui lòng nhập lại.",
+          "stepBefore": "phone",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH11",
+      "flow": "Đặt hàng",
+      "scenario": "Địa chỉ sai khi đang đặt",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 11.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "2",
+          "expected": "Nhớ đúng SKU, lưu số lượng 2 và chuyển sang nhập số điện thoại",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "0901001005",
+          "expected": "Giữ 2 chiếc và chuyển sang nhập địa chỉ",
+          "observed": "Nhập địa chỉ nhận hàng. VD: 57 Vũ Trọng Phụng, Ba Đình, Hà Nội. Hãy nhập địa chỉ chính xác để chúng tôi có thể giao hàng tận tay đến bạn.",
+          "stepBefore": "phone",
+          "stepAfter": "address",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 4,
+          "message": "Hoàn Kiếm, Đà Nẵng",
+          "expected": "Giữ đúng sản phẩm, số lượng và bước địa chỉ",
+          "observed": "[Thông tin giao hàng thử nghiệm]",
+          "stepBefore": "address",
+          "stepAfter": "address",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH12",
+      "flow": "Đặt hàng",
+      "scenario": "Hỏi có nên mua khi đang xem",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "giới thiệu tai nghe",
+          "expected": "Có danh sách tai nghe đang bán",
+          "observed": "Mạch Mobile gợi ý các mẫu tai nghe đang có hàng:\n1. Xiaomi Redmi Buds 6 (MM-RB6) — 990.000 ₫\n2. Sony WH-CH520 (MM-CH520) — 1.090.000 ₫\n3. HUAWEI FreeBuds SE 4 ANC (MM-HW-SE4) — 1.190.000 ₫\nNhắn “xem mẫu 1”, tên hoặc mã sản phẩm để xem chi tiết.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": false,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Có nên mua mẫu 1?",
+          "expected": "Giải thích đúng mẫu đầu, chưa coi là đồng ý mua",
+          "observed": "Xiaomi Redmi Buds 6 (Nhét tai) — 990.000 ₫.\nKiểu đeo: Nhét tai\nKết nối: Bluetooth\nChống ồn: ANC\nThời lượng nghe: Tối đa 10 giờ, 42 giờ cùng hộp khi tắt ANC\nKhi muốn mua, bạn có thể nhắn “Đặt mẫu này”.",
+          "stepBefore": "",
+          "stepAfter": "",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": false,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "DH13",
+      "flow": "Đặt hàng",
+      "scenario": "Tra cứu đơn trong khi giữ bản nháp",
+      "passed": true,
+      "turns": [
+        {
+          "number": 1,
+          "message": "Tôi muốn đặt hàng sản phẩm Sony WH-CH520",
+          "expected": "Đơn nháp hỏi số lượng và chọn đúng Sony WH-CH520",
+          "observed": "Bạn muốn đặt Sony WH-CH520 (Áp tai (on-ear)), giá 1.090.000 ₫. Bạn muốn đặt bao nhiêu chiếc? Nhập số lượng từ 1 đến 11.",
+          "stepBefore": "",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": false,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 2,
+          "message": "Tôi có đơn nào đang giao?",
+          "expected": "Tra cứu đúng MM-1002 và giữ nguyên bước nhập số lượng",
+          "observed": "Bạn có 1 đơn hàng đang giao:\nMM-1002 · Đang giao · Google Pixel 9 × 1 · 14.990.000 ₫ · Đã thanh toán",
+          "stepBefore": "confirm_product",
+          "stepAfter": "confirm_product",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        },
+        {
+          "number": 3,
+          "message": "1",
+          "expected": "Tiếp tục số lượng của bản nháp ban đầu",
+          "observed": "Xin cho biết số điện thoại người nhận cho địa chỉ mới.",
+          "stepBefore": "confirm_product",
+          "stepAfter": "phone",
+          "ordersCreated": 0,
+          "passed": true,
+          "context": true,
+          "unintended": null,
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

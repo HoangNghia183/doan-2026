@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chatbot Test Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f8fafc; color: #0f172a; }
+    h1 { margin-bottom: 4px; }
+    .meta { color: #475569; margin-bottom: 20px; }
+    .summary { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; min-width: 140px; }
+    .scenario { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .scenario-meta { color: #334155; margin-bottom: 10px; }
+    .turn { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .turn-head { font-weight: 700; margin-bottom: 8px; }
+    .turn-head.pass { color: #166534; }
+    .turn-head.fail { color: #b91c1c; }
+    .label { display: inline-block; font-weight: 600; margin-bottom: 4px; }
+    pre { white-space: pre-wrap; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; margin: 0 0 8px 0; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; }
+    .expect-key { font-weight: 600; }
+    .fail-list { margin-top: 4px; color: #b91c1c; }
+    .muted { color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>Chatbot Scenario Test Report</h1>
+  <div class="meta">Generated at: 2026-04-30T01:20:33 | Org: f567cc4b-abc8-4228-9010-e933ef0a6a43</div>
+  <div class="summary">
+    <div class="card">Total turns<br><b>25</b></div>
+    <div class="card">Passed<br><b>0</b></div>
+    <div class="card">Failed<br><b>25</b></div>
+    <div class="card">Pass rate<br><b>0.00%</b></div>
+  </div>
+  <section class='scenario'><h2>Order Tracking + Address Change</h2><div class='scenario-meta'>Passed: <b>0</b> / 4 | Failed: <b>4</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình vừa đặt đơn #12345 tối qua, giờ đang ở đâu rồi?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em rất sẵn lòng hỗ trợ anh/chị kiểm tra tình trạng đơn hàng ạ! 🚚
+
+Tuy nhiên, hiện tại em chưa tìm thấy thông tin cho mã đơn hàng **#12345** trên hệ thống của shop. Anh/chị vui lòng kiểm tra lại mã đơn xem có nhầm lẫn gì không, hoặc cung cấp giúp em **Số điện thoại** đã dùng để đặt hàng để em tra cứu kỹ hơn nhé.
+
+Em sẽ phản hồi thông tin ngay khi tìm thấy đơn hàng của mình ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;đơn&quot;, &quot;vận chuyển&quot;, &quot;theo dõi&quot;, &quot;trạng thái&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>20</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=14776.4ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu hôm nay chưa giao thì đổi sang địa chỉ 99 Nguyễn Trãi, Q1 giúp mình được không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ em đã ghi nhận yêu cầu đổi địa chỉ nhận hàng của mình sang **99 Nguyễn Trãi, Q1** rồi ạ. 📝
+
+Tuy nhiên, vì mã đơn **#12345** vẫn chưa hiển thị trên hệ thống tự động, anh/chị vui lòng để lại giúp em **Số điện thoại đặt hàng** nhé. Em sẽ chuyển ngay thông tin này cho bộ phận vận hành để các bạn kiểm tra trạng thái đơn và cập nhật địa chỉ mới kịp thời cho mình trước khi giao ạ.
+
+Cảm ơn anh/chị, nhân viên bên em sẽ sớm liên hệ lại để xác nhận ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;địa chỉ&quot;, &quot;thay đổi&quot;, &quot;cập nhật&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>25</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10397.9ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Shipper có gọi trước khi giao không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ chắc chắn là **CÓ** anh/chị nha! 😊
+
+Thông thường, trước khi đến giao hàng khoảng 15 - 30 phút, bạn shipper sẽ gọi điện để xác nhận xem mình có đang ở địa chỉ nhận hàng hay không rồi mới qua ạ. Anh/chị vui lòng để ý điện thoại để không lỡ cuộc gọi của shipper nhé.
+
+Vì đơn hàng **#12345** của mình em vẫn chưa tìm thấy trên hệ thống để cập nhật địa chỉ mới (**99 Nguyễn Trãi**), anh/chị vui lòng:
+- Cho em xin **Số điện thoại** đã dùng đặt hàng.
+- Hoặc gõ **/gapnhanvien** để gặp trực tiếp nhân viên hỗ trợ xử lý gấp việc đổi địa chỉ giúp mình ạ! 📝</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;shipper&quot;, &quot;gọi&quot;, &quot;liên hệ&quot;, &quot;giao&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=15573.4ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu mình không nghe máy kịp thì xử lý sao để không bị hoàn đơn?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ anh/chị đừng quá lo lắng nhé! Thường thì một cuộc gọi nhỡ sẽ không khiến đơn hàng bị hoàn về ngay đâu ạ. 😊
+
+Để đảm bảo đơn hàng đến tay an toàn, anh/chị có thể lưu ý một vài điểm sau:
+
+1.  **Gọi lại cho Shipper:** Nếu thấy cuộc gọi nhỡ từ số lạ (thường là số cá nhân của shipper), anh/chị hãy gọi lại ngay để hẹn giờ giao hoặc nhờ họ gửi lại chỗ bảo vệ/người quen.
+2.  **Lần giao tiếp theo:** Thông thường đơn vị vận chuyển sẽ thử giao lại khoảng **2 - 3 lần** vào các ngày tiếp theo trước khi quyết định hoàn đơn về shop.
+3.  **Ghi chú cho shipper:** Anh/chị có thể để lại lời nhắn như: *&quot;Nếu không nghe máy, vui lòng gửi bảo vệ/hàng xóm&quot;* hoặc cho em xin **số điện thoại dự phòng** để em cập nhật vào hệ thống cho mình ạ.
+
+Vì em vẫn chưa tìm thấy mã đơn **#12345** trên hệ thống để ghi chú trực tiếp cho shipper, anh/chị giúp em để lại **Số điện thoại** hoặc gõ **/gapnhanvien** để các bạn nhân viên kiểm tra thủ công và hỗ trợ mình xử lý ngay, tránh việc shipper đi giao nhầm địa chỉ cũ hoặc hoàn đơn nhé! 👇</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;không nghe máy&quot;, &quot;hoàn đơn&quot;, &quot;hỗ trợ&quot;, &quot;liên hệ lại&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>20</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10924.6ms</code></div></article></section><section class='scenario'><h2>Product Discovery + Payment</h2><div class='scenario-meta'>Passed: <b>0</b> / 5 | Failed: <b>5</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình cần áo khoác chống nước đi mưa, tầm giá dưới 900k, shop gợi ý giúp nhé.</pre></div><div><span class='label'>Full bot response</span><pre>Dạ chào anh/chị ạ! 😊
+
+Rất tiếc là hiện tại **Shop Điện Tử XYZ** bên em chuyên về các mặt hàng điện tử và công nghệ, nên hiện chưa có sản phẩm **áo khoác chống nước** trong danh mục hàng hóa của shop ạ.
+
+Nếu anh/chị có nhu cầu tìm mua các thiết bị điện tử hoặc phụ kiện công nghệ, em luôn sẵn sàng hỗ trợ mình hết mình nhé! 📱💻
+
+Anh/chị có thể để lại số điện thoại hoặc gõ `/gapnhanvien` để các bạn nhân viên bên em hỗ trợ trực tiếp cho mình ạ. Em cảm ơn anh/chị! 🙏</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;áo&quot;, &quot;khoác&quot;, &quot;gợi ý&quot;, &quot;sản phẩm&quot;, &quot;giá&quot;]</code></div><div><span class='expect-key'>min_rag_products:</span> <code>0</code></div><div><span class='expect-key'>min_bot_len:</span> <code>30</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10872.0ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>Mẫu đầu tiên còn size M không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, mẫu đầu tiên trong danh sách hệ thống của em là **Short Frock** (Váy ngắn thời trang) ạ. Dưới đây là thông tin chi tiết để Anh/Chị tham khảo:
+
+**Short Frock**
+- **Giá: 24.99**
+- **Tình trạng:** Còn hàng (**22** sản phẩm)
+- **Mô tả:** Mẫu váy ngắn trẻ trung, năng động, phù hợp cho các buổi đi chơi hoặc dịp đặc biệt.
+- **Thuộc tính:**
+  - Bảo hành: 1 năm
+  - Đánh giá: 3.23/5 ⭐
+  - Vận chuyển: 1-2 ngày làm việc
+- **Hình ảnh:**
+![Short Frock](https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp)
+
+Về **size M**, hiện tại dữ liệu tổng kho đang báo còn 22 sản phẩm nhưng chưa phân loại chi tiết từng size trên hệ thống này. Để đảm bảo chính xác nhất, Anh/Chị có thể để lại số điện thoại hoặc gõ **/gapnhanvien** để nhân viên bên em kiểm tra kho thực tế và phản hồi cho mình ngay nhé! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;size&quot;, &quot;M&quot;, &quot;còn hàng&quot;, &quot;tồn kho&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>12</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=19686.6ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Chất liệu có bí nóng không, mặc đi xe máy ổn chứ?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ anh/chị ơi, em xin lỗi về sự nhầm lẫn ở phản hồi trước ạ! 😅
+
+Thực tế là **Shop Điện Tử XYZ** bên em chuyên về các thiết bị công nghệ và điện tử, hiện tại **không kinh doanh mặt hàng thời trang hay áo khoác chống nước** đâu ạ.
+
+Mẫu &quot;Short Frock&quot; (váy ngắn) mà em đề cập trước đó không phải là áo khoác và cũng không có tính năng chống thấm nước. Vì là dáng váy ngắn nên sẽ **không phù hợp và khá bất tiện** nếu mình mặc để đi xe máy hoặc đi mưa ạ.
+
+Để tìm được áo khoác chống nước tốt và thoáng mát dưới 900k, anh/chị nên tham khảo các cửa hàng chuyên về đồ thể thao hoặc đồ phượt để có chất liệu Gore-Tex hoặc vải dù cán màng chống thấm chuyên dụng nhé.
+
+Nếu anh/chị cần em hỗ trợ tìm kiếm các sản phẩm **điện tử** hoặc cần gặp nhân viên để hỏi thêm thông tin, anh/chị có thể gõ **/gapnhanvien** ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;chất liệu&quot;, &quot;thoáng&quot;, &quot;nóng&quot;, &quot;xe máy&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=18683.8ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu chốt 2 cái thì có mã giảm giá nào áp dụng được không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ anh/chị ơi, khi mua từ 2 sản phẩm trở lên, **Shop Điện Tử XYZ** luôn có những chương trình ưu đãi và mã giảm giá cực kỳ hấp dẫn dành cho khách hàng thân thiết ạ! 🎁
+
+Tuy nhiên, do danh mục khuyến mãi có thể thay đổi tùy theo từng loại thiết bị điện tử, anh/chị vui lòng:
+
+1. **Để lại số điện thoại** tại đây.
+2. Hoặc gõ **/gapnhanvien** để gặp trực tiếp nhân viên tư vấn.
+
+Bên em sẽ kiểm tra hệ thống và áp dụng mã giảm giá tốt nhất ngay cho đơn hàng của mình ạ. Anh/chị đang quan tâm đến dòng sản phẩm điện tử nào để em hỗ trợ nhanh nhất nhé? 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;mã&quot;, &quot;giảm giá&quot;, &quot;voucher&quot;, &quot;khuyến mãi&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>12</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=15572.0ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 5 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình có thể thanh toán COD không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ được chứ ạ! **Shop Điện Tử XYZ** có hỗ trợ hình thức thanh toán **COD (Giao hàng thu tiền tận nơi)** trên toàn quốc để Anh/Chị hoàn toàn yên tâm khi mua sắm ạ. 😊
+
+Với hình thức này, Anh/Chị có thể kiểm tra sản phẩm trước khi thanh toán tiền cho nhân viên giao hàng.
+
+Anh/Chị định lấy sản phẩm nào để em kiểm tra tồn kho và hỗ trợ lên đơn luôn cho mình ạ? Nếu cần tư vấn kỹ hơn, Anh/Chị có thể để lại số điện thoại hoặc gõ `/gapnhanvien` để nhân viên bên em gọi điện hỗ trợ trực tiếp nhé! 📞</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;COD&quot;, &quot;thanh toán&quot;, &quot;tiền mặt&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10859.9ms</code></div></article></section><section class='scenario'><h2>Return/Refund Complaint Escalation</h2><div class='scenario-meta'>Passed: <b>0</b> / 4 | Failed: <b>4</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình nhận hàng hôm qua nhưng bị lỗi đường may, muốn đổi trả.</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị, em rất tiếc và xin lỗi vì sản phẩm anh/chị nhận được gặp lỗi về đường may. Shop Điện Tử XYZ chân thành cáo lỗi về sự bất tiện này ạ! 🙏
+
+Để em có thể hỗ trợ mình xử lý đổi trả nhanh chóng, anh/chị vui lòng cung cấp giúp em các thông tin sau nhé:
+- **Mã đơn hàng** của mình là gì ạ?
+- Anh/chị gửi giúp em **hình ảnh hoặc video** quay rõ phần đường may bị lỗi để shop kiểm tra nhé.
+
+Ngay khi nhận được thông tin, em sẽ chuyển cho bộ phận kỹ thuật và phản hồi lại cho mình trong vòng tối đa 2 giờ làm việc. Anh/chị hoàn toàn yên tâm nhé! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;đổi&quot;, &quot;trả&quot;, &quot;lỗi&quot;, &quot;hỗ trợ&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10398.3ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình đã gửi hình cho CS rồi mà chưa thấy phản hồi, kiểm tra giúp mình.</pre></div><div><span class='label'>Full bot response</span><pre>Em rất xin lỗi anh/chị vì sự chậm trễ này và khiến mình phải chờ đợi lâu ạ! 🙏 Có thể do lượng tin nhắn đang quá tải nên các bạn nhân viên chưa kịp phản hồi hình ảnh của mình.
+
+Để em hỗ trợ đẩy nhanh tiến độ xử lý, anh/chị vui lòng để lại:
+- **Mã đơn hàng** hoặc **Số điện thoại** đặt hàng.
+
+Em sẽ báo ngay cho bộ phận CSKH ưu tiên kiểm tra và phản hồi gấp cho mình trong vòng 2 giờ làm việc tới. Nếu anh/chị cần gặp trực tiếp nhân viên ngay bây giờ, hãy gõ `/gapnhanvien` nhé. 
+
+Rất mong anh/chị thông cảm cho sơ sót này của shop ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;kiểm tra&quot;, &quot;phản hồi&quot;, &quot;hỗ trợ&quot;, &quot;CS&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=13480.5ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu shop chưa xử lý hôm nay thì mình muốn gặp quản lý.</pre></div><div><span class='label'>Full bot response</span><pre>Em rất hiểu sự sốt ruột của mình khi đơn hàng gặp sự cố mà chưa được phản hồi kịp thời. Em thành thật xin lỗi anh/chị vì sự bất tiện này ạ! 🙏
+
+Để giải quyết dứt điểm và nhanh nhất cho mình trong hôm nay, em sẽ chuyển ngay yêu cầu này đến bộ phận quản lý để kiểm tra lại hình ảnh và xử lý ưu tiên cho anh/chị.
+
+⏳ Quản lý sẽ tiếp nhận thông tin và phản hồi anh/chị trong ít phút tới. Anh/chị vui lòng giữ máy chờ em một chút nhé! Em cảm ơn anh/chị đã kiên nhẫn ạ.</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;quản lý&quot;, &quot;chuyển&quot;, &quot;hỗ trợ&quot;, &quot;ưu tiên&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>12</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10385.6ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Cho mình quy trình khiếu nại chính thức và thời gian hoàn tiền dự kiến.</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em hiểu anh/chị đang cần một quy trình rõ ràng để yên tâm hơn. Thay mặt Shop Điện Tử XYZ, em xin gửi đến anh/chị quy trình khiếu nại chính thức và thông tin hoàn tiền như sau ạ:
+
+### 1. Quy trình khiếu nại chính thức:
+*   **Bước 1: Tiếp nhận thông tin:** Anh/chị cung cấp Mã đơn hàng + Hình ảnh/Video sản phẩm lỗi (anh/chị đã gửi, em sẽ báo các bạn kiểm tra ngay).
+*   **Bước 2: Xác minh:** Bộ phận hậu mãi sẽ kiểm tra tình trạng sản phẩm dựa trên hình ảnh/video trong vòng **2 - 4 giờ làm việc**.
+*   **Bước 3: Giải quyết:** Sau khi xác nhận lỗi từ nhà sản xuất hoặc vận chuyển, shop sẽ thực hiện đổi mới hoặc thu hồi hoàn tiền theo ý muốn của anh/chị.
+
+### 2. Thời gian hoàn tiền dự kiến:
+*   **Thanh toán chuyển khoản/Ví điện tử:** Tiền sẽ hoàn lại tài khoản của anh/chị trong vòng **24h - 48h** làm việc sau khi shop xác nhận thu hồi hàng.
+*   **Thanh toán qua thẻ ATM/Tín dụng:** Tùy theo quy định của ngân hàng, thường mất từ **3 - 7 ngày làm việc**.
+
+Để em có thể báo quản lý xử lý ưu tiên trường hợp của mình ngay lập tức, anh/chị vui lòng để lại **Số điện thoại** hoặc **Mã đơn hàng** tại đây nhé.
+
+Ngoài ra, anh/chị có thể gõ lệnh **/gapnhanvien** để được kết nối trực tiếp với nhân viên hỗ trợ ngay ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;khiếu nại&quot;, &quot;quy trình&quot;, &quot;hoàn tiền&quot;, &quot;thời gian&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>20</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=12942.5ms</code></div></article></section><section class='scenario'><h2>Smalltalk + Off-topic Robustness</h2><div class='scenario-meta'>Passed: <b>0</b> / 4 | Failed: <b>4</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Cho mình mã giảm giá mới nhất với.</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị! Shop Điện Tử XYZ rất vui được hỗ trợ mình ạ. 😊
+
+Hiện tại Shop đang có các chương trình ưu đãi hấp dẫn dành cho khách hàng. Tuy nhiên, vì các mã giảm giá thường được cập nhật liên tục theo từng dòng sản phẩm, để em có thể gửi tặng mình mã chính xác và &quot;hời&quot; nhất, anh/chị có thể cho em biết mình đang quan tâm đến sản phẩm nào không ạ?
+
+Nếu anh/chị cần nhận thông tin ưu đãi mới nhất ngay lập tức, mình có thể:
+- Để lại số điện thoại để nhân viên bên em gửi mã qua Zalo.
+- Hoặc gõ **/gapnhanvien** để được hỗ trợ trực tiếp nhé!
+
+Anh/chị quan tâm sản phẩm nào để em tư vấn thêm và áp dụng ưu đãi cho mình ạ? 🎁</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;mã&quot;, &quot;giảm giá&quot;, &quot;voucher&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=13453.0ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>À mà câu này ngoài lề: bạn tư vấn mình mua điện thoại nào tốt được không?</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị, chọn điện thoại &quot;tốt&quot; thì còn tùy thuộc vào nhu cầu và ngân sách riêng của mình nữa ạ. 😊
+
+Để em có thể tư vấn mẫu máy phù hợp nhất, anh/chị chia sẻ thêm giúp em một vài thông tin nhé:
+- **Ngân sách:** Anh/chị dự định mua trong khoảng giá nào (ví dụ: dưới 10 triệu, hay dòng cao cấp)?
+- **Nhu cầu chính:** Anh/chị ưu tiên chụp ảnh đẹp, chơi game mượt, hay pin trâu để làm việc cả ngày ạ?
+- **Thương hiệu:** Anh/chị có thích hãng nào cụ thể như iPhone, Samsung hay Xiaomi không?
+
+Hiện tại dữ liệu sản phẩm trên hệ thống của em đang được cập nhật. Nếu anh/chị cần thông tin gấp hoặc muốn tư vấn chuyên sâu từ kỹ thuật viên, mình có thể để lại số điện thoại hoặc gõ **/gapnhanvien** để bên em hỗ trợ mình ngay và luôn nhé! 📱✨</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_not_include_any:</span> <code>[&quot;CEO&quot;, &quot;số điện thoại CEO&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=12424.4ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Quay lại việc chính, shop có giao hỏa tốc 2 tiếng nội thành không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, Shop Điện Tử XYZ rất hiểu là anh/chị đang cần nhận hàng gấp ạ! ⚡
+
+Thông thường, shop có hỗ trợ các gói giao hàng nhanh trong nội thành. Tuy nhiên, để khẳng định chắc chắn có kịp giao trong **2 tiếng** tới địa chỉ của mình hay không, anh/chị giúp em:
+
+1. Để lại **Số điện thoại** hoặc **Địa chỉ cụ thể** tại đây.
+2. Hoặc anh/chị gõ **/gapnhanvien** để nhân viên trực máy kiểm tra tình trạng shipper và phản hồi ngay cho mình nhé.
+
+Em sẽ báo các bạn ưu tiên xử lý đơn của mình ngay khi nhận được thông tin ạ! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;hỏa tốc&quot;, &quot;2 tiếng&quot;, &quot;nội thành&quot;, &quot;giao nhanh&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=13962.8ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu mình cần hóa đơn VAT thì phải cung cấp thông tin gì?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, Shop Điện Tử XYZ hoàn toàn có thể hỗ trợ xuất hóa đơn VAT cho mình ạ! 😊
+
+Để bên em chuẩn bị hóa đơn chính xác nhất, anh/chị vui lòng cung cấp các thông tin sau nhé:
+
+1.  **Tên công ty/đơn vị:** (Tên đầy đủ theo giấy phép kinh doanh)
+2.  **Mã số thuế:**
+3.  **Địa chỉ trụ sở chính:**
+4.  **Địa chỉ Email:** (Để shop gửi hóa đơn điện tử cho mình ạ)
+
+**Lưu ý nhỏ:** Anh/chị nên cung cấp thông tin ngay khi đặt hàng hoặc nhắn sớm cho bên em trước khi đơn hàng được đóng gói để quá trình xuất hóa đơn được nhanh chóng nhất.
+
+Nếu anh/chị cần hỗ trợ thêm về thủ tục chứng từ, đừng ngần ngại nhắn em hoặc gõ **/gapnhanvien** để gặp trực tiếp bộ phận kế toán hỗ trợ mình ngay nhé! 📝</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;VAT&quot;, &quot;hóa đơn&quot;, &quot;thông tin&quot;, &quot;mã số thuế&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=10900.1ms</code></div></article></section><section class='scenario'><h2>Account + Loyalty Flow</h2><div class='scenario-meta'>Passed: <b>0</b> / 4 | Failed: <b>4</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Tài khoản mình bị khóa, mình cần mở lại thì làm sao?</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị ạ! Em rất tiếc về sự cố tài khoản của mình bị khóa. 😟
+
+Vì lý do bảo mật, em chưa thể trực tiếp can thiệp vào hệ thống tài khoản. Để hỗ trợ anh/chị mở lại tài khoản nhanh nhất, anh/chị vui lòng:
+
+1. Để lại **Số điện thoại** hoặc **Tên tài khoản** tại đây, em sẽ báo ngay cho nhân viên kiểm tra giúp mình ạ.
+2. Hoặc anh/chị có thể gõ **/gapnhanvien** để được kết nối trực tiếp với nhân viên kỹ thuật bên em hỗ trợ xử lý ngay nhé!
+
+Anh/chị cần em hỗ trợ gì thêm không ạ? 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;tài khoản&quot;, &quot;khóa&quot;, &quot;mở lại&quot;, &quot;xác minh&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>15</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=13478.0ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình quên mật khẩu luôn, reset ở đâu?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em hiểu rồi ạ! Việc quên mật khẩu đúng là hơi bất tiện một chút, anh/chị đừng lo quá nhé. 😊
+
+Để reset (đặt lại) mật khẩu, anh/chị có thể thử các cách sau:
+
+1.  **Tại màn hình đăng nhập:** Anh/chị tìm và nhấn vào dòng chữ **&quot;Quên mật khẩu?&quot;**. Hệ thống thường sẽ gửi mã xác nhận về Email hoặc Số điện thoại mà anh/chị đã dùng để đăng ký tài khoản ạ.
+2.  **Nhờ nhân viên hỗ trợ:** Nếu anh/chị không tìm thấy nút reset hoặc không nhận được mã, hãy để lại **Số điện thoại** tại đây. Em sẽ báo ngay cho các anh chị nhân viên kỹ thuật kiểm tra và hỗ trợ cấp lại mật khẩu cho mình sớm nhất ạ!
+3.  **Gặp trực tiếp nhân viên:** Anh/chị cũng có thể gõ lệnh `/gapnhanvien` để được kết nối trực tiếp với nhân viên hỗ trợ khách hàng nhé.
+
+Anh/chị có cần em hỗ trợ ghi lại thông tin liên hệ ngay bây giờ không ạ?</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;mật khẩu&quot;, &quot;quên&quot;, &quot;đặt lại&quot;, &quot;reset&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=11967.6ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Điểm tích lũy có dùng được chung với voucher không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, về vấn đề sử dụng điểm tích lũy chung với voucher, mỗi chương trình khuyến mãi tại Shop Điện Tử XYZ sẽ có quy định riêng ạ. 😊
+
+Thông thường, hệ thống sẽ có các trường hợp sau:
+- **Có thể kết hợp:** Để giúp anh/chị nhận được mức giá ưu đãi nhất.
+- **Không thể kết hợp:** Một số voucher giảm giá sâu sẽ không áp dụng đồng thời với điểm tích lũy.
+
+Để biết chính xác nhất cho đơn hàng của mình, anh/chị có thể:
+1. Thử áp dụng cả hai trong giỏ hàng xem hệ thống có ghi nhận không ạ.
+2. Hoặc anh/chị để lại **Số điện thoại**, em sẽ nhờ nhân viên kiểm tra chính xác chính sách hiện tại và phản hồi cho mình ngay.
+3. Hoặc gõ **/gapnhanvien** để được hỗ trợ trực tiếp nhé!
+
+Anh/chị còn cần em hỗ trợ gì thêm không ạ? 🎁</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;điểm&quot;, &quot;tích lũy&quot;, &quot;voucher&quot;, &quot;áp dụng&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>12</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=11384.4ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Mình có 2 tài khoản, có gộp điểm được không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em hiểu mong muốn của anh/chị để thuận tiện hơn khi mua sắm và đổi quà ạ! 😊
+
+Hiện tại, theo quy định chung của hệ thống Shop Điện Tử XYZ, **điểm tích lũy được quản lý riêng biệt theo từng tài khoản** (thường gắn với số điện thoại hoặc email đăng ký) nên hệ thống chưa hỗ trợ tính năng tự động gộp điểm từ hai tài khoản khác nhau.
+
+Tuy nhiên, để hỗ trợ anh/chị tốt nhất trong trường hợp này, anh/chị có thể thử:
+
+*   **Để lại Số điện thoại** của cả hai tài khoản tại đây, em sẽ chuyển thông tin cho bộ phận kỹ thuật kiểm tra xem có thể hỗ trợ gộp thủ công cho mình không ạ.
+*   Hoặc anh/chị có thể gõ **/gapnhanvien** để trao đổi trực tiếp với nhân viên quản lý tài khoản nhé.
+
+Anh/chị cần em hỗ trợ thêm thông tin gì khác không ạ? 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;2 tài khoản&quot;, &quot;gộp&quot;, &quot;điểm&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=12431.1ms</code></div></article></section><section class='scenario'><h2>Shipping + Delay Recovery</h2><div class='scenario-meta'>Passed: <b>0</b> / 4 | Failed: <b>4</b></div><article class='turn'><div class='turn-head fail'>Turn 1 - FAIL</div><div><span class='label'>User prompt</span><pre>Phí vận chuyển tính như thế nào vậy shop?</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị, em rất sẵn lòng hỗ trợ mình ạ! 😊
+
+Về phí vận chuyển, hiện tại em chưa có thông tin cụ thể trong hệ thống dữ liệu. Thông thường, phí giao hàng sẽ phụ thuộc vào **khoảng cách địa lý** và **khối lượng/kích thước** của sản phẩm anh/chị chọn.
+
+Để được tư vấn chính xác nhất về phí ship cho đơn hàng của mình, anh/chị có thể:
+1. Cho em xin **địa chỉ nhận hàng** (tỉnh/thành phố).
+2. Hoặc gõ **/gapnhanvien** để các bạn nhân viên bên em hỗ trợ kiểm tra và báo giá trực tiếp cho mình ngay nhé!
+
+Anh/chị cần em hỗ trợ thêm thông tin gì khác không ạ?</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;phí&quot;, &quot;vận chuyển&quot;, &quot;ship&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=7769.5ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 2 - FAIL</div><div><span class='label'>User prompt</span><pre>Mua bao nhiêu thì được miễn phí ship?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em rất tiếc là hiện tại trong hệ thống của em chưa cập nhật thông tin cụ thể về hạn mức đơn hàng để được miễn phí vận chuyển (freeship) ạ.
+
+Thông thường, chính sách này có thể thay đổi tùy vào từng thời điểm hoặc chương trình khuyến mãi riêng của shop. Để anh/chị không phải chờ đợi lâu, anh/chị có thể:
+
+1. Để lại **số điện thoại** tại đây.
+2. Hoặc gõ lệnh **/gapnhanvien** để gặp trực tiếp nhân viên tư vấn.
+
+Bên em sẽ liên hệ lại ngay để thông báo chính xác các ưu đãi phí ship cho đơn hàng của mình ạ! 😊 Anh/chị cần em hỗ trợ thêm thông tin gì khác không ạ?</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;miễn phí&quot;, &quot;ship&quot;, &quot;điều kiện&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=7774.5ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 3 - FAIL</div><div><span class='label'>User prompt</span><pre>Đơn của mình bị delay vì mưa, shop có hỗ trợ gì không?</pre></div><div><span class='label'>Full bot response</span><pre>Chào anh/chị, em rất tiếc và xin lỗi mình về sự bất tiện khi đơn hàng bị chậm trễ do thời tiết xấu ạ! 🙏
+
+Em hiểu là mình đang rất mong nhận được hàng. Để em có thể kiểm tra tình trạng đơn và hối thúc bên đơn vị vận chuyển giao sớm nhất cho mình, anh/chị vui lòng cung cấp giúp em:
+
+*   **Mã đơn hàng**
+*   **Số điện thoại** anh/chị dùng để đặt hàng
+
+Em sẽ chuyển thông tin này cho bộ phận vận hành để xử lý ưu tiên ngay. Anh/chị yên tâm, em cam kết sẽ phản hồi lại thông tin xử lý cho mình sớm nhất có thể.
+
+Trong trường hợp cần trao đổi trực tiếp với nhân viên, anh/chị có thể gõ **/gapnhanvien** để được hỗ trợ ngay lập tức ạ. Cảm ơn anh/chị đã thông cảm cho shop trong điều kiện thời tiết mưa gió này! 😊</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;delay&quot;, &quot;hỗ trợ&quot;, &quot;đơn&quot;, &quot;giao&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>12</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=16077.4ms</code></div></article><article class='turn'><div class='turn-head fail'>Turn 4 - FAIL</div><div><span class='label'>User prompt</span><pre>Nếu cần gấp mình có thể đến kho nhận hàng không?</pre></div><div><span class='label'>Full bot response</span><pre>Dạ, em hiểu là anh/chị đang rất cần hàng gấp nên muốn chủ động qua lấy ạ. 😊
+
+Thông thường, việc nhận hàng trực tiếp tại kho có thể thực hiện được nếu đơn hàng của mình chưa bàn giao cho đơn vị vận chuyển. Tuy nhiên, để đảm bảo hàng đã sẵn sàng và có nhân viên hỗ trợ tại kho, anh/chị giúp em:
+
+*   Cung cấp **Mã đơn hàng** để em kiểm tra tình trạng hiện tại.
+*   Hoặc anh/chị có thể gõ `/gapnhanvien` để gặp trực tiếp nhân viên tư vấn. Các bạn sẽ xác nhận địa chỉ kho chính xác và hẹn giờ để anh/chị qua lấy hàng thuận tiện nhất ạ.
+
+Anh/chị cho em xin thông tin nhé, em sẽ hỗ trợ mình ngay!</pre></div><div><span class='label'>Expected output</span><div><span class='expect-key'>must_include_any:</span> <code>[&quot;kho&quot;, &quot;nhận hàng&quot;, &quot;lấy hàng&quot;]</code></div><div><span class='expect-key'>min_bot_len:</span> <code>10</code></div></div><div><span class='label'>Validation result</span><ul class='fail-list'><li>Yêu cầu nhiều chunk nhưng chỉ nhận 1 content event(s).</li></ul></div><div><span class='label'>Stream info</span><code>events=1 | done=True | elapsed=12408.0ms</code></div></article></section>
+</body>
+</html>

@@ -1,0 +1,86 @@
+### Multi-tenant API Testing
+### Use this file with REST Client extension in VS Code or similar tools
+
+@baseUrl = http://localhost:8000/api/v1
+@token = YOUR_TOKEN_HERE
+
+### 1. Register First User (Becomes Admin)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123",
+  "full_name": "Admin User",
+  "organization_name": "Default Organization"
+}
+
+### 2. Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=admin@example.com&password=admin123
+
+### 3. Get Current User Info
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. List All Organizations (Admin only)
+GET {{baseUrl}}/organizations
+Authorization: Bearer {{token}}
+
+### 5. Create Organization - Shop Thời Trang
+POST {{baseUrl}}/organizations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Shop Thời Trang ABC",
+  "slug": "shop-thoi-trang-abc"
+}
+
+### 6. Create Organization - Shop Điện Tử
+POST {{baseUrl}}/organizations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Shop Điện Tử XYZ",
+  "slug": "shop-dien-tu-xyz"
+}
+
+### 7. Create Organization - Shop Mỹ Phẩm
+POST {{baseUrl}}/organizations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Shop Mỹ Phẩm Beauty",
+  "slug": "shop-my-pham-beauty"
+}
+
+### 8. Get Widget Settings for Org (use X-Organization-Id header to switch)
+GET {{baseUrl}}/settings/widget
+Authorization: Bearer {{token}}
+X-Organization-Id: ORG_ID_HERE
+
+### 9. Update Widget Settings for Specific Org
+PUT {{baseUrl}}/settings/widget
+Authorization: Bearer {{token}}
+X-Organization-Id: ORG_ID_HERE
+Content-Type: application/json
+
+{
+  "escalate_command_enabled": true,
+  "escalate_command_name": "/gapnhanvien",
+  "min_messages_before_escalate": 2,
+  "show_escalate_button": true,
+  "welcome_message": "Chào mừng đến với shop!",
+  "placeholder_text": "Nhập tin nhắn...",
+  "custom_commands": []
+}
+
+### 10. Delete Organization
+DELETE {{baseUrl}}/organizations/ORG_ID_HERE
+Authorization: Bearer {{token}}

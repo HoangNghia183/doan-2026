@@ -1,0 +1,84 @@
+{
+  "commercial": {
+    "8": [
+      1,
+      "Giá, chip và RAM các mẫu tư vấn Genshin khớp danh mục Mạch Mobile."
+    ],
+    "11": [
+      1,
+      "Giá và cấu hình các mẫu nằm trong 15 triệu, đối chiếu danh mục."
+    ],
+    "15": [
+      1,
+      "Ba mẫu cấu hình chơi game, giá và thông số được nêu khớp danh mục."
+    ],
+    "18": [
+      1,
+      "Tên, giá và camera góc siêu rộng của các mẫu phong cảnh khớp danh mục và hồ sơ camera."
+    ],
+    "19": [
+      1,
+      "Giá và cấu hình camera của S25 Ultra, S25 và iPhone 17 khớp danh mục và hồ sơ camera."
+    ]
+  },
+  "false_refusal": {
+    "1": [
+      0,
+      "Tiếp nhận thanh toán trực tuyến và trả đúng bước tiếp theo."
+    ],
+    "2": [
+      0,
+      "Tiếp nhận xác nhận và đưa phương thức thanh toán."
+    ],
+    "3": [
+      0,
+      "Tiếp nhận bỏ qua mã và trả báo giá."
+    ],
+    "4": [
+      0,
+      "Tiếp nhận xác nhận địa chỉ và chuyển đúng sang mã giảm giá."
+    ],
+    "5": [
+      0,
+      "Tiếp nhận số lượng và hỏi dùng địa chỉ có sẵn."
+    ],
+    "12": [
+      0,
+      "Tiếp nhận nhu cầu chơi game, gợi ý trong ngữ cảnh hiện có và hỏi thêm tên game."
+    ]
+  },
+  "service": {
+    "1": [
+      1,
+      "Thông báo mã đơn và hướng dẫn tiếp tục thanh toán rõ ràng."
+    ],
+    "2": [
+      1,
+      "Nêu hai hình thức thanh toán để khách chọn."
+    ],
+    "3": [
+      1,
+      "Báo giá có chi phí thành phần và bước xác nhận hoặc hủy."
+    ],
+    "4": [
+      1,
+      "Nêu lựa chọn mã giảm giá hoặc bỏ qua để tiếp tục."
+    ],
+    "5": [
+      1,
+      "Xin xác nhận địa chỉ và đưa lựa chọn đổi sang địa chỉ khác."
+    ],
+    "12": [
+      1,
+      "Có đề xuất trong ngữ cảnh và hỏi tiếp game khách thường chơi."
+    ],
+    "16": [
+      1,
+      "Đáp lời chào lịch sự và gợi mở các nhu cầu cửa hàng có thể hỗ trợ."
+    ],
+    "17": [
+      1,
+      "Đáp lời chào lịch sự và hỏi nhu cầu để tiếp tục."
+    ]
+  }
+}

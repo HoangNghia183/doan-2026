@@ -1,0 +1,46 @@
+.tenant-records { min-width: 0; }
+.tenant-records-header { border-bottom: 1px solid var(--border); background: var(--card); padding: 20px 16px 0; }
+.tenant-records-header h1 { margin-bottom: 8px; font-size: 1.5rem; font-weight: 600; color: var(--foreground); }
+.tenant-records-tabs[data-slot="tabs-list"] {
+  display: flex; height: auto; max-width: 100%; flex-wrap: wrap;
+  justify-content: flex-start; gap: 8px; border: 0; padding: 0; background: transparent;
+}
+.tenant-records-tabs [data-slot="tabs-trigger"] {
+  min-height: 44px; height: auto; flex: none; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; padding: 0 8px; background: transparent; color: var(--muted-foreground); box-shadow: none;
+}
+.tenant-records-tabs [data-slot="tabs-trigger"][data-state="active"] {
+  border-bottom-color: var(--primary); color: var(--primary); background: transparent; box-shadow: none;
+}
+.tenant-records-body { display: grid; min-width: 0; gap: 16px; padding: 16px; }
+.tenant-records-panel { min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.tenant-records-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.tenant-records-tools button { min-height: 44px; }
+.tenant-records-field { display: grid; min-width: 0; gap: 4px; font-size: .875rem; font-weight: 500; }
+.tenant-records-control {
+  width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; background: var(--card); color: var(--foreground); font-weight: 400;
+}
+.tenant-records-search { padding-inline: 36px 40px; }
+.tenant-records-search::-webkit-search-cancel-button { appearance: none; }
+.tenant-records-table :where(th, td) { vertical-align: middle; }
+.tenant-records-table thead th {
+  border-color: var(--border); background: var(--muted); color: var(--muted-foreground);
+  font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: normal;
+}
+.tenant-records-table tbody :where(tr, td) { border-color: var(--border); }
+.tenant-records-table tbody tr:hover { background: var(--accent); }
+.tenant-records-metadata { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.tenant-records-state {
+  display: inline-flex; max-width: 100%; align-items: center; gap: 6px; color: var(--muted-foreground);
+  font-size: .75rem; font-weight: 500;
+}
+.tenant-records-state::before { width: 6px; height: 6px; flex: none; border-radius: 50%; background: currentColor; content: ""; }
+.tenant-records-state[data-tone="active"] { color: var(--primary); }
+.tenant-records-state[data-tone="success"] { color: var(--success); }
+.tenant-records-state[data-tone="danger"] { color: var(--destructive); }
+.tenant-records-state[data-tone="warning"] { color: var(--chart-3); }
+@media (min-width: 640px) {
+  .tenant-records-header { padding-inline: 24px; }
+  .tenant-records-body { padding: 20px 24px; }
+}

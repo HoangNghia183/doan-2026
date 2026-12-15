@@ -1,0 +1,67 @@
+// Group: ai_config (color #8E44AD on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: api_keys, api_usage, prompt_templates, system_logs
+
+Table api_keys {
+  id uuid [pk]
+  organization_id uuid [not null]
+  provider json [not null]
+  display_name varchar(255)
+  key_encrypted text [not null]
+  is_active boolean [not null]
+  is_primary boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  model_name varchar(100)
+  base_url varchar(500)
+  is_primary_chat boolean [not null]
+  is_primary_embedding boolean [not null]
+  model_type integer
+  priority_chat integer
+  priority_embedding integer
+}
+
+Table api_usage {
+  id uuid [pk]
+  organization_id uuid [not null]
+  api_key_id uuid
+  conversation_id uuid
+  model varchar(100) [not null]
+  tokens_input integer [not null]
+  tokens_output integer [not null]
+  cost_usd numeric(10,6) [not null]
+  created_at timestamptz [not null]
+}
+
+Table prompt_templates {
+  id uuid [pk]
+  organization_id uuid [not null]
+  name varchar(255) [not null]
+  type varchar(50) [not null]
+  template text [not null]
+  variables json
+  is_default boolean [not null]
+  is_active boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  category varchar(100) [not null]
+  embedding vector
+  needs_products boolean [not null]
+  needs_knowledge_base boolean [not null]
+  trigger_mode varchar(50) [not null]
+  trigger_intent varchar(100)
+  priority integer [not null]
+}
+
+Table system_logs {
+  id uuid [pk]
+  organization_id uuid [not null]
+  log_type varchar(50) [not null]
+  level varchar(20) [not null]
+  message text [not null]
+  extra_data json
+  created_at timestamptz [not null]
+}
+
+Ref: api_usage.api_key_id > api_keys.id

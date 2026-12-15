@@ -1,0 +1,428 @@
+# License System Implementation Plan
+
+> **Project**: AI Chatbot E-commerce - Commercial License System  
+> **Created**: 2026-02-08  
+> **Status**: Awaiting Approval
+
+---
+
+## 1. Goal Description
+
+Triển khai hệ thống license để thương mại hóa sản phẩm AI Chatbot E-commerce. Khách hàng sẽ:
+1. Mua license key
+2. Thêm vào [.env](file:///d:/chatbot_integrate_for_ecommerce/.env) của Docker container
+3. Container tự động activate và validate license
+
+### Key Requirements
+- **Hardware-bound licensing** (fingerprint CPU + MAC + Disk)
+- **Cloud-based validation** với grace period offline
+- **Feature-based tiers** (Trial/Standard/Premium/Enterprise)
+- **Secure token refresh** mechanism
+- **Docker distribution** via private registry
+
+---
+
+## 2. Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         CUSTOMER INFRASTRUCTURE                      │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │                    DOCKER COMPOSE                            │   │
+│  │                                                               │   │
+│  │  ┌─────────────────────┐     ┌─────────────────────┐        │   │
+│  │  │  license-agent      │     │  chatbot-app        │        │   │
+│  │  │  (privileged)       │     │  (unprivileged)     │        │   │
+│  │  │                     │     │                     │        │   │
+│  │  │  - Fingerprinting   │◄───►│  - FastAPI Backend  │        │   │
+│  │  │  - Token mgmt       │ Unix │  - Vue Frontend    │        │   │
+│  │  │  - Cloud sync       │Socket│  - Feature gates   │        │   │
+│  │  └─────────┬───────────┘     └─────────────────────┘        │   │
+│  │            │                                                  │   │
+│  └────────────┼──────────────────────────────────────────────────┘   │
+│               │ HTTPS                                               │
+└───────────────┼─────────────────────────────────────────────────────┘
+                │
+                ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                      LICENSE SERVER (CLOUD)                        │
+├───────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐               │
+│  │ FastAPI     │  │ PostgreSQL  │  │ Redis       │               │
+│  │ API Server  │──│ Database    │  │ Cache       │               │
+│  └─────────────┘  └─────────────┘  └─────────────┘               │
+│                                                                    │
+│  Endpoints:                                                        │
+│  - POST /v1/activate                                               │
+│  - POST /v1/refresh                                                │
+│  - POST /v1/revoke                                                 │
+│  - GET  /v1/status                                                 │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Proposed Changes
+
+### 📁 New Repository: `license-server/`
+
+#### [NEW] `license-server/` - Cloud License Server
+
+| File | Purpose |
+|------|---------|
+| [app/main.py](file:///d:/chatbot_integrate_for_ecommerce/backend/app/main.py) | FastAPI entry point |
+| `app/api/v1/licenses.py` | License endpoints |
+| `app/models/license.py` | License SQLAlchemy model |
+| `app/models/machine_binding.py` | Machine binding model |
+| `app/models/activation_log.py` | Activation log model |
+| `app/services/license_service.py` | License business logic |
+| `app/services/fingerprint_service.py` | Fingerprint validation |
+| `app/core/security.py` | JWT + HMAC signing |
+| `app/core/config.py` | Configuration |
+| [docker-compose.yml](file:///d:/chatbot_integrate_for_ecommerce/docker-compose.yml) | Server deployment |
+| `Dockerfile` | Server container |
+
+---
+
+### 📁 New Directory: `license-agent/`
+
+#### [NEW] `license-agent/` - Docker Privileged Container
+
+| File | Purpose |
+|------|---------|
+| `agent/main.py` | Agent entry point |
+| `agent/fingerprint.py` | Hardware fingerprinting |
+| `agent/socket_server.py` | Unix socket server |
+| `agent/license_client.py` | Cloud API client |
+| `agent/token_cache.py` | Token caching |
+| `Dockerfile` | Privileged container |
+
+---
+
+### 📁 Modifications: `backend/`
+
+#### [MODIFY] `backend/app/core/license.py`
+
+```python
+# NEW: License client for app container
+class LicenseClient:
+    """Unix socket client to communicate with license-agent"""
+    
+    SOCKET_PATH = "/var/run/license/license.sock"
+    
+    async def get_token(self) -> dict:
+        """Get current license token from agent"""
+        
+    async def validate_feature(self, feature: str) -> bool:
+        """Check if feature is enabled for current license tier"""
+        
+    async def get_tier(self) -> str:
+        """Get current license tier"""
+```
+
+#### [MODIFY] `backend/app/api/deps.py`
+
+```python
+# NEW: License dependency
+async def require_license():
+    """Dependency that requires valid license"""
+    
+async def require_feature(feature: str):
+    """Dependency that requires specific feature"""
+```
+
+#### [MODIFY] [backend/app/main.py](file:///d:/chatbot_integrate_for_ecommerce/backend/app/main.py)
+
+```python
+# NEW: License startup check
+@app.on_event("startup")
+async def verify_license():
+    """Verify license on startup"""
+```
+
+---
+
+### 📁 Modifications: [docker-compose.yml](file:///d:/chatbot_integrate_for_ecommerce/docker-compose.yml)
+
+#### [MODIFY] Root [docker-compose.yml](file:///d:/chatbot_integrate_for_ecommerce/docker-compose.yml)
+
+```yaml
+services:
+  license-agent:
+    build: ./license-agent
+    privileged: true
+    volumes:
+      - license-socket:/var/run/license
+      - license-data:/var/lib/license
+    environment:
+      - LICENSE_KEY=${LICENSE_KEY}
+      - LICENSE_SERVER_URL=https://license.yourapp.com
+    
+  backend:
+    depends_on:
+      - license-agent
+    volumes:
+      - license-socket:/var/run/license:ro
+```
+
+---
+
+## 4. Database Schema (License Server)
+
+```sql
+-- License keys
+CREATE TABLE licenses (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    license_key VARCHAR(64) UNIQUE NOT NULL,
+    tier VARCHAR(20) NOT NULL DEFAULT 'trial',
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    customer_email VARCHAR(255),
+    customer_name VARCHAR(255),
+    max_machines INTEGER DEFAULT 1,
+    features JSONB DEFAULT '{}',
+    expires_at TIMESTAMP WITH TIME ZONE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Machine bindings (hardware fingerprint)
+CREATE TABLE machine_bindings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    license_id UUID REFERENCES licenses(id) ON DELETE CASCADE,
+    fingerprint_hash VARCHAR(64) NOT NULL,
+    fingerprint_components JSONB,
+    machine_name VARCHAR(255),
+    first_seen_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    last_seen_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_active BOOLEAN DEFAULT true,
+    UNIQUE(license_id, fingerprint_hash)
+);
+
+-- Activation logs
+CREATE TABLE activation_logs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    license_id UUID REFERENCES licenses(id),
+    fingerprint_hash VARCHAR(64),
+    action VARCHAR(20) NOT NULL,
+    ip_address INET,
+    user_agent TEXT,
+    success BOOLEAN NOT NULL,
+    error_message TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_licenses_key ON licenses(license_key);
+CREATE INDEX idx_bindings_license ON machine_bindings(license_id);
+CREATE INDEX idx_bindings_fingerprint ON machine_bindings(fingerprint_hash);
+CREATE INDEX idx_logs_license ON activation_logs(license_id);
+CREATE INDEX idx_logs_created ON activation_logs(created_at);
+```
+
+---
+
+## 5. API Specification
+
+### POST /v1/activate
+
+**Request:**
+```json
+{
+  "license_key": "ABC-123-XYZ-789",
+  "fingerprint": {
+    "cpu_id": "hash_of_cpu_serial",
+    "motherboard_id": "hash_of_dmi",
+    "disk_id": "hash_of_disk_uuid",
+    "mac_address": "hash_of_mac"
+  },
+  "machine_name": "customer-server-01",
+  "timestamp": 1707388800,
+  "signature": "hmac_sha256_of_request"
+}
+```
+
+**Response (Success):**
+```json
+{
+  "success": true,
+  "token": {
+    "access_token": "jwt_token_here",
+    "refresh_token": "refresh_token_here",
+    "expires_in": 3600
+  },
+  "license": {
+    "tier": "premium",
+    "features": ["image_search", "unlimited_products", "priority_support"],
+    "expires_at": "2027-02-08T00:00:00Z"
+  }
+}
+```
+
+### POST /v1/refresh
+
+**Request:**
+```json
+{
+  "refresh_token": "refresh_token_here",
+  "fingerprint_hash": "composite_fingerprint_hash",
+  "timestamp": 1707388800,
+  "signature": "hmac_sha256_of_request"
+}
+```
+
+---
+
+## 6. License Tiers & Features
+
+| Feature | Trial | Standard | Premium | Enterprise |
+|---------|-------|----------|---------|------------|
+| Duration | 14 days | 1 year | 1 year | Custom |
+| Products | 100 | 1,000 | Unlimited | Unlimited |
+| Conversations/mo | 500 | 5,000 | Unlimited | Unlimited |
+| AI Providers | 1 | 2 | All | All |
+| Knowledge Base | 1 MB | 50 MB | 500 MB | Unlimited |
+| Image Search | ❌ | ❌ | ✅ | ✅ |
+| White-label | ❌ | ❌ | ❌ | ✅ |
+| Priority Support | ❌ | ❌ | ✅ | ✅ |
+| On-premise | ❌ | ❌ | ❌ | ✅ |
+
+---
+
+## 7. Security Considerations
+
+### 7.1 Fingerprint Security
+- Use **HMAC-SHA256** with per-installation secret
+- Composite fingerprint from multiple hardware components
+- Secret stored in encrypted volume, not container
+
+### 7.2 Request Signing
+```python
+def sign_request(payload: dict, secret: str) -> str:
+    """Sign request with HMAC-SHA256"""
+    message = json.dumps(payload, sort_keys=True)
+    return hmac.new(
+        secret.encode(),
+        message.encode(),
+        hashlib.sha256
+    ).hexdigest()
+```
+
+### 7.3 Token Security
+- Access token: **1 hour TTL**, JWT signed with RS256
+- Refresh token: **30 days TTL**, stored hashed in DB
+- Grace period: **24 hours** if cloud unreachable
+
+### 7.4 Anti-Tampering
+- VM detection (systemd-detect-virt)
+- Debugger detection (TracerPid check)
+- Binary integrity checksums (post-MVP)
+
+---
+
+## 8. Verification Plan
+
+### 8.1 Unit Tests (License Server)
+
+```bash
+# Run from license-server directory
+cd license-server
+pytest tests/ -v
+```
+
+| Test File | Coverage |
+|-----------|----------|
+| `tests/test_license_service.py` | License CRUD, validation |
+| `tests/test_fingerprint_service.py` | Fingerprint hashing |
+| `tests/test_api_activate.py` | Activation endpoint |
+| `tests/test_api_refresh.py` | Refresh endpoint |
+
+### 8.2 Integration Tests
+
+```bash
+# Run with docker-compose
+docker-compose -f docker-compose.test.yml up --abort-on-container-exit
+```
+
+| Scenario | Expected |
+|----------|----------|
+| First activation | Success, new binding created |
+| Same machine reactivation | Success, existing binding |
+| Different machine (limit=1) | Fail, max machines reached |
+| Expired license | Fail, license expired |
+| Invalid fingerprint | Fail, signature mismatch |
+
+### 8.3 Manual Testing Checklist
+
+1. **Fresh Activation**
+   - Start docker-compose with new LICENSE_KEY
+   - Check logs: "License activated successfully"
+   - Verify backend starts without errors
+
+2. **Restart Test**
+   - Restart containers
+   - Verify cached token is used (no activation call)
+
+3. **Offline Test**
+   - Block license server access
+   - Wait 2 hours (past token expiry)
+   - Verify grace period message appears
+   - Verify app still works
+
+4. **Hardware Change Test**
+   - Change MAC address
+   - Restart containers
+   - Verify activation fails with "hardware mismatch"
+
+---
+
+## 9. Timeline Estimate
+
+| Phase | Duration | Dependencies |
+|-------|----------|--------------|
+| **MVP** | 4 weeks | - |
+| Phase 1: Design | 1 week | - |
+| Phase 2: License Server | 2 weeks | Phase 1 |
+| Phase 3: License Agent | 2 weeks | Phase 1 |
+| Phase 4: App Integration | 1 week | Phase 2, 3 |
+| Phase 5: Testing | 1 week | Phase 4 |
+| Phase 6: Documentation | 1 week | Phase 4 |
+| Phase 7: Deployment | 1 week | Phase 5, 6 |
+| **Total (MVP + Post-MVP)** | ~10 weeks | - |
+
+---
+
+## 10. Risk Mitigation
+
+| Risk | Probability | Impact | Mitigation |
+|------|-------------|--------|------------|
+| Fingerprint unstable | Medium | High | Test on 10+ hardware configs |
+| License server down | Low | High | 24h grace period + multi-region |
+| Crack tool | Medium | High | Legal action + regular updates |
+| Customer complaints | Medium | Medium | Generous grace period + good docs |
+
+---
+
+## 11. Decision Points Requiring Input
+
+> [!IMPORTANT]
+> Cần xác nhận trước khi triển khai:
+
+1. **Token TTL**: Access 1h / Refresh 30d - OK?
+2. **Grace period**: 24h khi cloud fail - OK?
+3. **Fingerprint components**: CPU + MAC + Disk UUID - OK?
+4. **License server hosting**: AWS/GCP/DigitalOcean?
+5. **Pricing tiers**: Trial/Standard/Premium/Enterprise - OK?
+
+---
+
+## 12. Next Steps After Approval
+
+1. ✅ Setup `license-server/` repository
+2. ✅ Create database schema
+3. ✅ Implement activation API
+4. ✅ Create license-agent Docker image
+5. ✅ Integrate with main app
+6. ✅ Write tests
+7. ✅ Deploy to production

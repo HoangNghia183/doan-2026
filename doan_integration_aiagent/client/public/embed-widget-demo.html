@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Widget Embed — ChatWidgetConfig</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      pre {
+        background: #f1f5f9;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Demo widget theo kiến trúc embed</h1>
+    <p>
+      Config qua <code>window.ChatWidgetConfig</code> trước khi load script. Public API:
+      <code>window.ChatWidget.open()</code>, <code>.close()</code>, <code>.destroy()</code>,
+      <code>.getConfig()</code>.
+    </p>
+    <pre><code>window.ChatWidgetConfig = {
+  orgId: 'your-organization-id',
+  // Optional: apiBase/wsBase for external domains.
+  // If omitted, widget uses current origin + /api/v1.
+  theme: 'light',
+  position: 'right',
+  language: 'vi'
+};</code></pre>
+    <p>
+      Sau khi widget load, mở console và thử: <code>ChatWidget.open()</code>,
+      <code>ChatWidget.close()</code>, <code>ChatWidget.getConfig()</code>.
+    </p>
+
+    <script
+      src="/widget.js"
+      data-org-id="00000000-0000-0000-0000-000000000001"
+      data-theme="light"
+      data-position="right"
+      data-language="vi"
+    ></script>
+  </body>
+</html>

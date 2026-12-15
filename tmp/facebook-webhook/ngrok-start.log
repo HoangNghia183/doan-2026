@@ -1,0 +1,29 @@
+t=2026-12-12T17:40:58+0700 lvl=info msg="no configuration paths supplied"
+t=2026-12-12T17:40:58+0700 lvl=info msg="using configuration at default config path" path=C:\Users\toila\AppData\Local\ngrok\ngrok.yml
+t=2026-12-12T17:40:58+0700 lvl=info msg="open config file" path=C:\Users\toila\AppData\Local\ngrok\ngrok.yml err=<nil>
+t=2026-12-12T17:40:58+0700 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-12-12T17:40:58+0700 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-12-12T17:40:59+0700 lvl=info msg="client session established" obj=tunnels.session
+t=2026-12-12T17:40:59+0700 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-12-12T17:40:59+0700 lvl=info msg=start pg=/api/tunnels id=355141bb10a96bc2
+t=2026-12-12T17:40:59+0700 lvl=info msg=end pg=/api/tunnels id=355141bb10a96bc2 status=200 dur=524.9µs
+t=2026-12-12T17:40:59+0700 lvl=info msg="started tunnel" obj=tunnels name=command_line addr=http://127.0.0.1:8000 url=https://suitor-popper-frolic.ngrok-free.dev
+t=2026-12-12T17:40:59+0700 lvl=info msg=start pg=/api/tunnels id=e371bfb6e855bbb4
+t=2026-12-12T17:40:59+0700 lvl=info msg=end pg=/api/tunnels id=e371bfb6e855bbb4 status=200 dur=0s
+t=2026-12-12T17:41:15+0700 lvl=info msg=start pg=/api/tunnels id=2eaaa7ba8aecc6d0
+t=2026-12-12T17:41:15+0700 lvl=info msg=end pg=/api/tunnels id=2eaaa7ba8aecc6d0 status=200 dur=0s
+t=2026-12-12T17:41:16+0700 lvl=info msg="join connections" obj=join id=2507127fa97f l=127.0.0.1:8000 r=[2405:4802:1cb8:c1b0:210c:dc7:fe14:24d3]:58284
+t=2026-12-12T18:28:12+0700 lvl=info msg=start pg=/api/tunnels id=b3e0f97084071c3e
+t=2026-12-12T18:28:12+0700 lvl=info msg=end pg=/api/tunnels id=b3e0f97084071c3e status=200 dur=10.725ms
+t=2026-12-12T18:28:23+0700 lvl=info msg="join connections" obj=join id=3be2721983b9 l=127.0.0.1:8000 r=[2405:4802:1cb8:c1b0:210c:dc7:fe14:24d3]:61199
+t=2026-12-12T18:48:06+0700 lvl=info msg=start pg=/api/tunnels id=d430fe3d42ec04dd
+t=2026-12-12T18:48:06+0700 lvl=info msg=end pg=/api/tunnels id=d430fe3d42ec04dd status=200 dur=1.039ms
+t=2026-12-12T18:48:06+0700 lvl=info msg="join connections" obj=join id=fc19818930af l=127.0.0.1:8000 r=[2405:4802:1cb8:c1b0:210c:dc7:fe14:24d3]:62070
+t=2026-12-12T18:59:26+0700 lvl=info msg="join connections" obj=join id=e6605f16700c l=127.0.0.1:8000 r=[2a03:2880:7ff:70::]:35870
+t=2026-12-12T19:15:45+0700 lvl=info msg=start pg=/api/tunnels id=c254e9675eded34b
+t=2026-12-12T19:15:45+0700 lvl=info msg=end pg=/api/tunnels id=c254e9675eded34b status=200 dur=1.0023ms
+t=2026-12-12T19:35:44+0700 lvl=info msg="join connections" obj=join id=2bd485b7be43 l=127.0.0.1:8000 r=183.80.97.166:23329
+t=2026-12-13T01:05:51+0700 lvl=info msg="INFO received stop request obj=app stopReq=\"{err:<nil> restart:false}\""
+t=2026-12-13T01:05:51+0700 lvl=info msg="session closing" obj=tunnels.session err=<nil>
+t=2026-12-13T01:05:51+0700 lvl=info msg="no more state changes" obj=tunnels.session
+t=2026-12-13T01:05:51+0700 lvl=info msg="accept failed" obj=tunnels.session obj=csess id=134503ba016c err="reconnecting session closed"

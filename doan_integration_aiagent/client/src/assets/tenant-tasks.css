@@ -1,0 +1,48 @@
+.task-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(var(--task-width, 38rem), calc(100% - 2rem));
+  max-height: min(48rem, calc(100dvh - 2rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 16px 48px rgb(0 0 0 / .16);
+}
+
+.task-dialog::backdrop { background: rgb(12 22 28 / .55); }
+.task-dialog-heading, .task-dialog-actions { position: sticky; z-index: 1; background: var(--card); }
+.task-dialog-heading { top: 0; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.task-dialog-actions {
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+.task-dialog-body { display: grid; gap: 16px; padding: 20px; }
+.task-field { display: grid; gap: 4px; min-width: 0; font-size: .875rem; font-weight: 500; }
+.task-field > :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: inherit;
+  font-weight: 400;
+}
+.task-field > :disabled { opacity: .65; }
+.task-dialog-actions button, .task-touch { min-height: 44px; }
+.task-status { border-inline-start: 2px solid var(--primary); padding: 8px 12px; background: var(--muted); }
+.task-dialog :is(input, select, textarea, button):focus-visible { scroll-margin-block: 80px; }
+@media (max-width: 639px) {
+  .task-dialog-heading, .task-dialog-body, .task-dialog-actions { padding-inline: 16px; }
+}

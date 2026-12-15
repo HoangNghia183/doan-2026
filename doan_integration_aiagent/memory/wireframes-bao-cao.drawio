@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-03T12:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" type="device">
+  <diagram id="tenant-flow" name="1. Tenant — bám code">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h0" value="Wireframe: Quản lý tenant — routes &amp; hành vi theo `views/tenants/index.vue` (không có trang chi tiết tenant). Có thể thêm mũi tên tay trong Draw.io." style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="920" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="&lt;b&gt;Màn A — /tenants&lt;/b&gt; (TenantManagementView)&#xa;&#xa;• Header: avatar, tên user, Đăng xuất&#xa;• Hàng KPI: Tổng tenant | Tổng người dùng | Tổng hội thoại | Tổng doanh thu&#xa;• [Tìm theo tên tenant hoặc slug…]  [+ Thêm tenant mới]&#xa;• Lưới &lt;i&gt;thẻ tenant&lt;/i&gt;: tên, @slug, badge trạng thái&#xa;  mini: Users | Hội thoại | SP | Doanh thu | Đơn&#xa;  icon: Sửa | Nhân bản | Xóa&#xa;  nút: &lt;b&gt;Truy cập dashboard →&lt;/b&gt; (set current_org_id → /dashboard/conversations)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#1a1a1a;fontSize=11;spacingLeft=10;spacingTop=10;spacingRight=8;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="88" width="440" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="&lt;b&gt;Màn B — Dialog (cùng URL /tenants)&lt;/b&gt;&#xa;&lt;i&gt;showTenantDialog — Tạo hoặc Sửa&lt;/i&gt;&#xa;&#xa;• Tiêu đề: Thêm tenant / Sửa tenant&#xa;• Input: Tên *&#xa;• Input: Slug&#xa;• [Hủy]  [Lưu]&#xa;• API: POST /organizations | PUT /organizations/:id" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff9e6;strokeColor=#d6b656;fontSize=11;spacingLeft=10;spacingTop=10;spacingRight=8;spacingBottom=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="88" width="440" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="&lt;b&gt;Màn C — /dashboard/conversations&lt;/b&gt;&#xa;(sau khi bấm Truy cập dashboard)&#xa;&#xa;• &lt;i&gt;Layout dashboard&lt;/i&gt;: sidebar trái + header&#xa;• Cột trái: danh sách hội thoại (lọc kênh / trạng thái)&#xa;• Cột phải: khung chat + composer&#xa;• Header hội thoại: thao tác nhân viên (tuỳ trạng thái)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e8f4fc;strokeColor=#6c8ebf;fontSize=11;spacingLeft=10;spacingTop=10;spacingRight=8;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="412" width="440" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" value="&lt;b&gt;Màn D — Dialog (cùng URL /tenants)&lt;/b&gt;&#xa;&#xa;&lt;i&gt;Nhân bản — showCloneDialog&lt;/i&gt;&#xa;• Tên tenant mới *&#xa;• Slug&#xa;• [Hủy] [Nhân bản] → POST /organizations/:id/clone&#xa;&#xa;───────────────&#xa;&lt;i&gt;Xóa — showDeleteDialog&lt;/i&gt;&#xa;• Xác nhận xóa tenant?&#xa;• [Hủy] [Xóa] → DELETE /organizations/:id" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=11;spacingLeft=10;spacingTop=10;spacingRight=8;spacingBottom=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="412" width="440" height="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="conversations" name="2. Hội thoại dashboard">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="Wireframe: `views/conversations/index.vue` — một màn chính (danh sách + chi tiết), không tách route con." style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="920" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="920" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="side" value="&lt;b&gt;Sidebar&lt;/b&gt;&#xa;Hội thoại&#xa;Liên hệ&#xa;Sản phẩm&#xa;…" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e2e8f0;strokeColor=#94a3b8;fontSize=11;spacingLeft=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="140" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="list" value="&lt;b&gt;Danh sách hội thoại&lt;/b&gt;&#xa;&#xa;[Lọc kênh ▼] [Trạng thái]&#xa;────────────&#xa;○ Thread 1  snippet…&#xa;○ Thread 2  snippet…&#xa;● Thread 3  &lt;i&gt;đang chọn&lt;/i&gt;&#xa;○ …" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;spacingLeft=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="180" y="80" width="260" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="chat" value="&lt;b&gt;Khung chat&lt;/b&gt;&#xa;&#xa;Header: kênh | trạng thái | menu (chuyển NV, hoàn tất…)&#xa;────────────&#xa;│ Khách: …&#xa;│ AI: …&#xa;│ NV: …&#xa;────────────&#xa;[Câu trả lời mẫu ▼]  [Ô nhập tin…]  [Gửi]" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;spacingLeft=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="80" width="520" height="560" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="widget" name="3. Widget khách (embed)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note" value="Wireframe luồng khách — `client/widget/` (giao diện nhúng, khác layout dashboard). 4 ô có thể xếp 2×2; luồng logic: mở → hỏi → (tuỳ) xác nhận / chờ NV → kết thúc." style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="920" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="z1" value="&lt;b&gt;Bước 1 — Widget mở&lt;/b&gt;&#xa;&#xa;[Logo / Tên shop]     [×]&#xa;────────────&#xa;Xin chào…&#xa;[Chip gợi ý] [Chip] [Chip]&#xa;────────────&#xa;[Nhập tin nhắn…]  [Gửi]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#334155;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="420" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="z2" value="&lt;b&gt;Bước 2 — AI trả lời + sản phẩm&lt;/b&gt;&#xa;&#xa;Bubble bot: văn bản…&#xa;[Khối SP: ảnh | tên | giá | Xem thêm]&#xa;────────────&#xa;[Ô nhập…] [Gửi]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f0fdf4;strokeColor=#166534;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="420" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="z3" value="&lt;b&gt;Bước 3 — Xác nhận / Chờ nhân viên&lt;/b&gt;&#xa;&#xa;Hoặc form: Họ tên | SĐT | Địa chỉ [Xác nhận]&#xa;Hoặc banner: &quot;Đang kết nối nhân viên…&quot;&#xa;────────────&#xa;[Ô nhập…] [Gửi]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fffbeb;strokeColor=#b45309;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="420" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="z4" value="&lt;b&gt;Bước 4 — Kết thúc&lt;/b&gt;&#xa;&#xa;[✓] Đã ghi nhân / Cảm ơn bạn&#xa;Thông tin ngắn (tuỳ nghiệp vụ)&#xa;[Về đầu] [Đóng]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="360" width="420" height="260" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="product-sync" name="4. Đồng bộ sản phẩm">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="ps0" />
+        <mxCell id="ps1" parent="ps0" />
+        <mxCell id="ps-note" value="Mockup UI đồng bộ SP — `/dashboard/products?tab=sync` · component `ProductSyncSettings.vue`. Bố cục cuộn dọc; kéo giãn ô trong Draw.io cho khớt báo cáo." style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;spacing=8;" vertex="1" parent="ps1">
+          <mxGeometry x="40" y="20" width="1100" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-shell" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=1;" vertex="1" parent="ps1">
+          <mxGeometry x="40" y="88" width="1100" height="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-side" value="Sidebar&#xa;(dashboard)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fillColor=#e2e8f0;strokeColor=#94a3b8;fontSize=10;" vertex="1" parent="ps1">
+          <mxGeometry x="40" y="88" width="72" height="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-main" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="ps1">
+          <mxGeometry x="112" y="88" width="1028" height="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-title" value="&lt;b&gt;Quản lý sản phẩm&lt;/b&gt;&#xa;Danh mục  ·  &lt;b&gt;Đồng bộ&lt;/b&gt;   ← Tabs: [Danh sách] [Đồng bộ] (`?tab=sync`)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#eef2ff;strokeColor=#6366f1;fontSize=11;spacingLeft=12;spacingTop=10;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="108" width="988" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-head" value="&lt;b&gt;SyncPageHeader&lt;/b&gt;&#xa;Tiêu đề đồng bộ · mô tả ngắn · (tuỳ) trạng thái kết nối WS" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fafafa;strokeColor=#94a3b8;fontSize=11;spacingLeft=10;spacingTop=8;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="180" width="988" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-stats" value="&lt;b&gt;SyncStatsRow&lt;/b&gt; — hàng thẻ: thống kê đồng bộ · lần cuối · trạng thái WS real-time&#xa;[ ô KPI ] [ ô KPI ] [ ô KPI ] [ ô KPI ]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;spacingLeft=10;spacingTop=8;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="260" width="988" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-api" value="&lt;b&gt;SyncApiConfig&lt;/b&gt; (lg:col-span 3/5)&#xa;&#xa;• Base URL · Loại auth · Header / Bearer&#xa;• JSON path: danh sách SP · ID · tên · mô tả · ảnh …&#xa;• &lt;b&gt;API chi tiết sản phẩm&lt;/b&gt;: bật/tắt · URL/path · timeout · rate limit · concurrency · retry&#xa;• [&lt;b&gt;Test kết nối&lt;/b&gt;] → số SP / preview mẫu&#xa;(Toast lỗi / thành công như runtime)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff;strokeColor=#3b82f6;fontSize=11;spacingLeft=10;spacingTop=10;dashed=0;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="332" width="588" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-preview" value="&lt;b&gt;SyncLivePreview&lt;/b&gt; (lg:col-span 2/5)&#xa;&#xa;• Payload mẫu / SP gộp (list + detail)&#xa;• Nút làm mới theo Test&#xa;(khối scroll JSON preview)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f0f9ff;strokeColor=#0369a1;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="ps1">
+          <mxGeometry x="736" y="332" width="384" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-sched" value="&lt;b&gt;SyncScheduleConfig&lt;/b>&#xa;&#xa;• Bật lịch tự động&#xa;• Kiểu: mỗi N giờ/phút hoặc cron (giờ, phút, thứ)&#xa;• Hiển thị mốc chạy gần nhất / mô tả lịch" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fdf4ff;strokeColor=#a855f7;fontSize=11;spacingLeft=10;spacingTop=8;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="566" width="988" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-webhook" value="&lt;b&gt;SyncWebhookConfig&lt;/b>&#xa;&#xa;• Secret webhook · HMAC · URL cảnh báo&#xa;• Tuỳ chọn delta / đồng bộ tăng dần (supportsDelta)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff7ed;strokeColor=#ea580c;fontSize=11;spacingLeft=10;spacingTop=8;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="680" width="988" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-warn" value="&lt;i&gt;(Có thể hiện)&lt;/i&gt; khối &lt;b&gt;cảnh báo mapping&lt;/b&gt;: chưa đủ điều kiện để bấm Đồng bộ — liệt kê lý do (mappingReady)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=10;spacingLeft=10;spacingTop=8;dashed=1;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="782" width="988" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-map" value="&lt;b&gt;SyncFieldMapping&lt;/b>&#xa;&#xa;• Chế độ Canonical / Legacy (canonical: nhóm search, category, variants, pricing, detail, …)&#xa;• Bảng / form path JSON theo nhóm&#xa;• &lt;b&gt;Gợi ý mapping (AI)&lt;/b&gt; — cần API URL đã có&#xa;• [&lt;b&gt;Lưu cấu hình&lt;/b&gt;] [&lt;b&gt;Đồng bộ ngay&lt;/b&gt;] (disable khi chưa ready / đang loading)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#eef2ff;strokeColor=#4f46e5;fontSize=11;spacingLeft=10;spacingTop=10;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="846" width="988" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-hist" value="&lt;b&gt;SyncHistoryTable&lt;/b&gt;&#xa;&#xa;• Lọc theo trạng thái lần chạy · [Làm mới]&#xa;• Bảng: thời gian · loại/trạng thái · tóm tắt · (tuỳ) chi tiết lỗi&#xa;(dữ liệu từ API lịch sử đồng bộ)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;spacingLeft=10;spacingTop=8;" vertex="1" parent="ps1">
+          <mxGeometry x="132" y="996" width="988" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ps-toast" value="Fixed &lt;b&gt;toast đồng bộ realtime&lt;/b&gt; (góc màn — success/error, đóng từng cái)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ecfdf5;strokeColor=#22c55e;fontSize=10;spacingLeft=8;spacingTop=6;dashed=1;" vertex="1" parent="ps1">
+          <mxGeometry x="900" y="1120" width="200" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Widget Embed — ChatWidgetConfig</title>
+  </head>
+  <body>
+    <h1>Demo widget theo kiến trúc embed</h1>
+    <p>
+      Config qua <code>window.ChatWidgetConfig</code> trước khi load script. Public API:
+      <code>window.ChatWidget.open()</code>, <code>.close()</code>, <code>.destroy()</code>,
+      <code>.getConfig()</code>.
+    </p>
+    <pre><code>window.ChatWidgetConfig = {
+  orgId: 'default',
+  // Optional: apiBase/wsBase for external domains.
+  // If omitted, widget uses current origin + /api/v1.
+  theme: 'light',
+  position: 'right',
+  language: 'vi'
+};</code></pre>
+    <p>
+      Sau khi widget load, mở console và thử: <code>ChatWidget.open()</code>,
+      <code>ChatWidget.close()</code>, <code>ChatWidget.getConfig()</code>.
+    </p>
+
+    <script>
+      ;(function (w, d, s, o, f, js, fjs) {
+        w['ChatWidget'] = o
+        w[o] =
+          w[o] ||
+          function () {
+            ;(w[o].q = w[o].q || []).push(arguments)
+          }
+        js = d.createElement(s)
+        fjs = d.getElementsByTagName(s)[0]
+        js.id = o
+        js.src = f
+        js.async = 1
+        fjs.parentNode.insertBefore(js, fjs)
+      })(window, document, 'script', 'chatWidget', '/widget.js')
+      console.log(chatWidget)
+      chatWidget('init', { orgId: 'f6240cef-56b2-4ac4-a659-02f4f6339515' })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+// Group: chat (color #E67E22 on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: conversations, messages
+
+Table conversations {
+  id uuid [pk]
+  organization_id uuid [not null]
+  customer_id uuid
+  assigned_staff_id uuid
+  status json [not null]
+  channel varchar(50) [not null]
+  ai_messages_count integer [not null]
+  staff_messages_count integer [not null]
+  ai_confidence_avg double
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  resolved_at timestamptz
+  guest_id varchar(100)
+  needs_human_review boolean [not null]
+  handoff_reason text
+  handoff_at timestamptz
+  csat_score integer
+  csat_comment text
+  csat_submitted_at timestamptz
+  detected_language varchar(10)
+  extra_data jsonb [not null]
+}
+
+Table messages {
+  id uuid [pk]
+  conversation_id uuid [not null]
+  sender json [not null]
+  content text [not null]
+  extra_data json
+  confidence double
+  model_used varchar(100)
+  tokens_input integer
+  tokens_output integer
+  created_at timestamptz [not null]
+  external_message_id varchar(255)
+  raw_payload jsonb
+}
+
+Ref: messages.conversation_id > conversations.id

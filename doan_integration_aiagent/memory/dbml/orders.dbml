@@ -1,0 +1,31 @@
+// Group: orders (color #D35400 on full diagram)
+// Import this file alone into https://dbdiagram.io — Refs only inside this group.
+// PG enums in DB → column type json in this file (report diagram only).
+// Tables: orders
+
+Table orders {
+  id uuid [pk]
+  customer_id uuid
+  external_order_id varchar(255) [not null]
+  total_amount varchar(50)
+  status varchar(100)
+  items json
+  extra_data json
+  order_date timestamptz
+  created_at timestamptz [not null]
+  organization_id uuid [not null]
+  synced_at timestamptz
+  updated_at timestamptz [not null]
+  customer_phone varchar(50)
+  customer_name varchar(255)
+  customer_email varchar(255)
+  subtotal varchar(50)
+  discount_amount varchar(50)
+  shipping_fee varchar(50)
+  currency varchar(10)
+  payment_status varchar(50)
+  shipping_address varchar(1000)
+  tracking_code varchar(255)
+  tracking_url varchar(1000)
+  carrier varchar(100)
+}
